@@ -213,15 +213,15 @@ html.dark .logo-dark {
   }
 
   /* General text-white turns dark on light cards, EXCEPT inside customer-dark-box, banners, and preserve-white */
-  :root:not(.dark) .text-white:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="bg-orange-"]):not([class*="from-orange-"]):not([class*="bg-emerald-"]):not([class*="from-emerald-"]):not([class*="bg-rose-"]):not([class*="from-rose-"]):not([class*="bg-amber-"]):not([class*="from-amber-"]):not([class*="bg-gradient-"]),
-  :root:not(.dark) .text-slate-100:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *),
-  :root:not(.dark) .text-slate-200:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *) {
+  :root:not(.dark) .text-white:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="bg-orange-"]):not([class*="from-orange-"]):not([class*="from-cyan-"]):not([class*="bg-emerald-"]):not([class*="from-emerald-"]):not([class*="bg-rose-"]):not([class*="from-rose-"]):not([class*="bg-amber-"]):not([class*="from-amber-"]):not([class*="bg-gradient-"]),
+  :root:not(.dark) .text-slate-100:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *):not([class*="from-cyan-"] *),
+  :root:not(.dark) .text-slate-200:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *):not([class*="from-cyan-"] *) {
     color: #0f172a !important;
   }
-  :root:not(.dark) .text-slate-300:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *) {
+  :root:not(.dark) .text-slate-300:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *):not([class*="from-cyan-"] *) {
     color: #1e293b !important;
   }
-  :root:not(.dark) .text-slate-400:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *):not(input):not(textarea) {
+  :root:not(.dark) .text-slate-400:not(.customer-dark-box *):not(.preserve-white):not(.preserve-white *):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not(input):not(textarea) {
     color: #334155 !important;
   }
 
@@ -259,11 +259,11 @@ html.dark .logo-dark {
   }
 
   /* Titles and labels in Light Mode: Crisp Black (excluding banners and preserve-white) */
-  :root:not(.dark) label:not(.customer-dark-box *):not([class*="from-orange-"] *),
+  :root:not(.dark) label:not(.customer-dark-box *):not([class*="from-orange-"] *):not([class*="from-cyan-"] *),
   :root:not(.dark) .menu-label,
-  :root:not(.dark) h1:not(.preserve-white):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
-  :root:not(.dark) h2:not(.preserve-white):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
-  :root:not(.dark) h3:not(.preserve-white):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]) {
+  :root:not(.dark) h1:not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
+  :root:not(.dark) h2:not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
+  :root:not(.dark) h3:not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]) {
     color: #0f172a !important;
   }
 
@@ -350,8 +350,12 @@ html.dark .logo-dark {
   /* Banner Text: Pure white without glow in Light and Dark mode */
   :root:not(.dark) [class*="from-orange-"],
   :root:not(.dark) [class*="from-orange-"] *,
+  :root:not(.dark) [class*="from-cyan-"],
+  :root:not(.dark) [class*="from-cyan-"] *,
   html.light [class*="from-orange-"],
-  html.light [class*="from-orange-"] * {
+  html.light [class*="from-orange-"] *,
+  html.light [class*="from-cyan-"],
+  html.light [class*="from-cyan-"] * {
     text-shadow: none !important;
     filter: none !important;
   }
@@ -363,13 +367,27 @@ html.dark .logo-dark {
   :root:not(.dark) [class*="from-orange-"] div,
   :root:not(.dark) [class*="from-orange-"] span,
   :root:not(.dark) [class*="from-orange-"] .text-white,
+  :root:not(.dark) [class*="from-cyan-"] h1,
+  :root:not(.dark) [class*="from-cyan-"] h2,
+  :root:not(.dark) [class*="from-cyan-"] h3,
+  :root:not(.dark) [class*="from-cyan-"] p,
+  :root:not(.dark) [class*="from-cyan-"] div,
+  :root:not(.dark) [class*="from-cyan-"] span,
+  :root:not(.dark) [class*="from-cyan-"] .text-white,
   html.light [class*="from-orange-"] h1,
   html.light [class*="from-orange-"] h2,
   html.light [class*="from-orange-"] h3,
   html.light [class*="from-orange-"] p,
   html.light [class*="from-orange-"] div,
   html.light [class*="from-orange-"] span,
-  html.light [class*="from-orange-"] .text-white {
+  html.light [class*="from-orange-"] .text-white,
+  html.light [class*="from-cyan-"] h1,
+  html.light [class*="from-cyan-"] h2,
+  html.light [class*="from-cyan-"] h3,
+  html.light [class*="from-cyan-"] p,
+  html.light [class*="from-cyan-"] div,
+  html.light [class*="from-cyan-"] span,
+  html.light [class*="from-cyan-"] .text-white {
     color: #ffffff !important;
     text-shadow: none !important;
     filter: none !important;
@@ -378,8 +396,16 @@ html.dark .logo-dark {
   :root:not(.dark) [class*="from-orange-"] .text-orange-100,
   html.light [class*="from-orange-"] .text-orange-100 {
     color: #ffedd5 !important;
-    text-shadow: none !important;
-    filter: none !important;
+  }
+
+  :root:not(.dark) [class*="from-cyan-"] .text-cyan-200,
+  html.light [class*="from-cyan-"] .text-cyan-200 {
+    color: #a5f3fc !important;
+  }
+
+  :root:not(.dark) [class*="from-cyan-"] .text-cyan-300,
+  html.light [class*="from-cyan-"] .text-cyan-300 {
+    color: #67e8f9 !important;
   }
 
   /* Digital Time Picker clock icon styling */
@@ -471,15 +497,15 @@ html.light .fixed.inset-0[class*="bg-slate-950"] {
   background-color: rgba(15, 23, 42, 0.6) !important;
 }
 
-html.light .text-white:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="bg-orange-"]):not([class*="from-orange-"]):not([class*="bg-emerald-"]):not([class*="from-emerald-"]):not([class*="bg-rose-"]):not([class*="from-rose-"]):not([class*="bg-amber-"]):not([class*="from-amber-"]):not([class*="bg-gradient-"]),
-html.light .text-slate-100:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *),
-html.light .text-slate-200:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *) {
+html.light .text-white:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="bg-orange-"]):not([class*="from-orange-"]):not([class*="from-cyan-"]):not([class*="bg-emerald-"]):not([class*="from-emerald-"]):not([class*="bg-rose-"]):not([class*="from-rose-"]):not([class*="bg-amber-"]):not([class*="from-amber-"]):not([class*="bg-gradient-"]),
+html.light .text-slate-100:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *),
+html.light .text-slate-200:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *) {
   color: #0f172a !important;
 }
-html.light .text-slate-300:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *) {
+html.light .text-slate-300:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *) {
   color: #1e293b !important;
 }
-html.light .text-slate-400:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *):not(input):not(textarea) {
+html.light .text-slate-400:not(.customer-dark-box *):not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not(input):not(textarea) {
   color: #334155 !important;
 }
 
@@ -500,11 +526,11 @@ html.light .customer-dark-box textarea {
   border-color: #cbd5e1 !important;
 }
 
-html.light label:not(.customer-dark-box *):not([class*="from-orange-"] *),
+html.light label:not(.customer-dark-box *):not([class*="from-orange-"] *):not([class*="from-cyan-"] *),
 html.light .menu-label,
-html.light h1:not(.preserve-white):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
-html.light h2:not(.preserve-white):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
-html.light h3:not(.preserve-white):not([class*="from-orange-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]) {
+html.light h1:not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
+html.light h2:not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]),
+html.light h3:not(.preserve-white):not([class*="from-orange-"] *):not([class*="from-cyan-"] *):not([class*="bg-orange-"] *):not([class*="text-orange-"]):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]) {
   color: #0f172a !important;
 }
 
@@ -998,14 +1024,26 @@ html.light .preserve-white,
 [class*="from-orange-"] .preserve-white,
 [class*="from-orange-"] .banner-title-white,
 [class*="from-orange-"] .banner-nominal-white,
+[class*="from-cyan-"] h1,
+[class*="from-cyan-"] .preserve-white,
+[class*="from-cyan-"] .banner-title-white,
+[class*="from-cyan-"] .banner-nominal-white,
 html.light [class*="from-orange-"] h1,
 html.light [class*="from-orange-"] .preserve-white,
 html.light [class*="from-orange-"] .banner-title-white,
 html.light [class*="from-orange-"] .banner-nominal-white,
+html.light [class*="from-cyan-"] h1,
+html.light [class*="from-cyan-"] .preserve-white,
+html.light [class*="from-cyan-"] .banner-title-white,
+html.light [class*="from-cyan-"] .banner-nominal-white,
 :root:not(.dark) [class*="from-orange-"] h1,
 :root:not(.dark) [class*="from-orange-"] .preserve-white,
 :root:not(.dark) [class*="from-orange-"] .banner-title-white,
-:root:not(.dark) [class*="from-orange-"] .banner-nominal-white {
+:root:not(.dark) [class*="from-orange-"] .banner-nominal-white,
+:root:not(.dark) [class*="from-cyan-"] h1,
+:root:not(.dark) [class*="from-cyan-"] .preserve-white,
+:root:not(.dark) [class*="from-cyan-"] .banner-title-white,
+:root:not(.dark) [class*="from-cyan-"] .banner-nominal-white {
   color: #ffffff !important;
   text-shadow: none !important;
   filter: none !important;
@@ -1019,6 +1057,24 @@ html.light [class*="from-orange-"] .banner-subtext-white,
   text-shadow: none !important;
   filter: none !important;
   -webkit-text-fill-color: #ffedd5 !important;
+}
+
+[class*="from-cyan-"] .text-cyan-200,
+html.light [class*="from-cyan-"] .text-cyan-200,
+:root:not(.dark) [class*="from-cyan-"] .text-cyan-200 {
+  color: #a5f3fc !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-text-fill-color: #a5f3fc !important;
+}
+
+[class*="from-cyan-"] .text-cyan-300,
+html.light [class*="from-cyan-"] .text-cyan-300,
+:root:not(.dark) [class*="from-cyan-"] .text-cyan-300 {
+  color: #67e8f9 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-text-fill-color: #67e8f9 !important;
 }
 
 /* Customer Entry #1 without block: White in Light Mode, Bright Orange in Dark Mode */

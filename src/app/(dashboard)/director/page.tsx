@@ -48,13 +48,13 @@ export default async function DirectorDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Top Banner with BannerAvatar on Right */}
-      <div className="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 rounded-2xl p-4 sm:p-5 text-white shadow-lg flex flex-row justify-between items-center gap-4">
+      <div className="bg-gradient-to-r from-cyan-950 via-teal-900 to-cyan-900 border border-cyan-800/40 rounded-2xl p-4 sm:p-5 text-white shadow-xl shadow-cyan-950/20 flex flex-row justify-between items-center gap-4">
         <div>
-          <div className="text-[11px] sm:text-xs font-bold text-amber-200 uppercase tracking-wider mb-0.5 flex items-center gap-1.5">
-            <CheckSquare className="w-3.5 h-3.5" />
-            <span>Persetujuan Direksi (Approval)</span>
+          <div className="text-[11px] sm:text-xs font-bold text-cyan-200 uppercase tracking-wider mb-0.5 flex items-center gap-1.5">
+            <CheckSquare className="w-3.5 h-3.5 text-cyan-300" />
+            <span className="text-cyan-200">Persetujuan Direksi (Approval)</span>
           </div>
-          <h1 className="text-lg sm:text-xl font-black">
+          <h1 className="text-lg sm:text-xl font-black text-white preserve-white tracking-tight">
             Persetujuan Lembur
           </h1>
         </div>

@@ -47,7 +47,13 @@ export default function BannerAvatar({
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 flex items-center justify-center text-white text-2xl sm:text-3xl lg:text-4xl font-black">
+            <div
+              className={`w-full h-full ${
+                role === 'director'
+                  ? 'bg-gradient-to-br from-cyan-400 via-teal-500 to-cyan-700'
+                  : 'bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600'
+              } flex items-center justify-center text-white text-2xl sm:text-3xl lg:text-4xl font-black`}
+            >
               {fullName ? fullName.charAt(0).toUpperCase() : 'U'}
             </div>
           )}
