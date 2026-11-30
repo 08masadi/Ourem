@@ -1,5 +1,5 @@
 import { betterAuth } from 'better-auth';
-import { dash } from '@better-auth/infra';
+import { dash, sentinel } from '@better-auth/infra';
 import { admin } from 'better-auth/plugins';
 import { createAccessControl } from 'better-auth/plugins/access';
 import { nextCookies } from 'better-auth/next-js';
@@ -70,6 +70,7 @@ export const auth = betterAuth({
     dash({
       apiKey: process.env.BETTER_AUTH_API_KEY,
     }),
+    sentinel(),
     admin({
       ac,
       roles: {
