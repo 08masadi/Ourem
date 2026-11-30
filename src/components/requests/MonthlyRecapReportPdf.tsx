@@ -70,9 +70,10 @@ export default function MonthlyRecapReportPdf({
               type="button"
               className="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white preserve-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer border border-slate-700 shadow-sm"
               title="Cetak Laporan Rekap"
+              style={{ color: '#ffffff' }}
             >
-              <Printer className="w-3.5 h-3.5 text-white" />
-              <span className="text-white preserve-white font-bold">Cetak</span>
+              <Printer className="w-3.5 h-3.5 text-white preserve-white" style={{ color: '#ffffff', stroke: '#ffffff' }} />
+              <span className="text-white preserve-white font-bold" style={{ color: '#ffffff' }}>Cetak</span>
             </button>
 
             <button
