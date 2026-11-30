@@ -262,26 +262,26 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
                       Amount :
                     </div>
                     <div className="flex-1 flex items-center justify-center font-black text-[12pt] tracking-tight my-auto text-center" style={{ color: '#000000' }}>
-                      {data.nominal && data.nominal > 0
+                      {data.nominal && Number(data.nominal) > 1
                         ? `Rp ${Number(data.nominal).toLocaleString('id-ID')}`
-                        : 'Rp 0'}
+                        : ''}
                     </div>
                   </div>
                 </div>
 
                 {/* Signatures Table Section (3 Equal Columns) */}
-                <div className="flex min-h-[58pt] text-[9pt] bg-white">
+                <div className="flex min-h-[64pt] text-[9pt] bg-white">
                   {/* Column 1: Prepared By (Employee) */}
                   <div className="w-1/3 border-r border-black flex flex-col justify-between p-1.5">
                     <div className="font-semibold text-[8.5pt]" style={{ color: '#000000' }}>
                       Prepared By :
                     </div>
-                    <div className="h-10 flex items-center justify-center my-0.5">
+                    <div className="h-14 flex items-center justify-center my-0.5">
                       {data.employeeSignature ? (
                         <img
                           src={data.employeeSignature}
                           alt="Prepared By Signature"
-                          className="max-h-9 max-w-[120px] object-contain"
+                          className="max-h-13 max-w-[150px] sm:max-w-[170px] object-contain"
                         />
                       ) : (
                         <span className="text-[8pt] italic text-slate-400">
@@ -299,12 +299,12 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
                     <div className="font-semibold text-[8.5pt]" style={{ color: '#000000' }}>
                       Approved By :
                     </div>
-                    <div className="h-10 flex items-center justify-center my-0.5">
+                    <div className="h-14 flex items-center justify-center my-0.5">
                       {data.directorSignature ? (
                         <img
                           src={data.directorSignature}
                           alt="Approved By Signature"
-                          className="max-h-9 max-w-[120px] object-contain"
+                          className="max-h-13 max-w-[150px] sm:max-w-[170px] object-contain"
                         />
                       ) : null}
                     </div>
@@ -318,12 +318,12 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
                     <div className="font-semibold text-[8.5pt]" style={{ color: '#000000' }}>
                       Paid By :
                     </div>
-                    <div className="h-10 flex items-center justify-center my-0.5">
+                    <div className="h-14 flex items-center justify-center my-0.5">
                       {data.financeSignature ? (
                         <img
                           src={data.financeSignature}
                           alt="Paid By Signature"
-                          className="max-h-9 max-w-[120px] object-contain"
+                          className="max-h-13 max-w-[150px] sm:max-w-[170px] object-contain"
                         />
                       ) : null}
                     </div>
