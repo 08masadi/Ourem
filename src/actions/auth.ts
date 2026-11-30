@@ -209,6 +209,36 @@ export async function signUp(
         updated_at: new Date().toISOString(),
       });
     } catch {}
+
+    // Sinkronkan otomatis ke tabel Better Auth agar langsung muncul di dashboard Better Auth
+    try {
+      const { Pool } = await import('pg');
+      const pool = new Pool({
+        connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/postgres',
+      });
+      await pool.query(`
+        INSERT INTO public."user" (id, name, email, "emailVerified", "createdAt", "updatedAt", role, department)
+        VALUES ($1, $2, $3, true, now(), now(), $4, $5)
+        ON CONFLICT (id) DO UPDATE SET
+          name = EXCLUDED.name,
+          email = EXCLUDED.email,
+          role = EXCLUDED.role,
+          department = EXCLUDED.department;
+      `, [data.user.id, full_name, email, role, department]);
+
+      // Ambil encrypted_password dari auth.users untuk dimasukkan ke public.account
+      const uRes = await pool.query('SELECT encrypted_password FROM auth.users WHERE id = $1;', [data.user.id]);
+      if (uRes.rows.length > 0 && uRes.rows[0].encrypted_password) {
+        await pool.query(`
+          INSERT INTO public.account (id, "accountId", "providerId", "userId", password, "createdAt", "updatedAt")
+          VALUES ($1, $2, 'credential', $2, $3, now(), now())
+          ON CONFLICT (id) DO UPDATE SET password = EXCLUDED.password;
+        `, [`acc_${data.user.id}`, data.user.id, uRes.rows[0].encrypted_password]);
+      }
+      await pool.end();
+    } catch (syncErr) {
+      console.error('Failed to sync fallback user to Better Auth:', syncErr);
+    }
   }
 
   redirect(targetPath);
