@@ -141,8 +141,8 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
 
               {/* Main Outer Table Box */}
               <div className="border border-black bg-white" style={{ color: '#000000' }}>
-                {/* Top Section inside outer border: Form Lembur, Tanggal Lembur, Lokasi Lembur */}
-                <div className="border-b border-black">
+                {/* Top Section inside outer border: Form Lembur, Tanggal Lembur, Lokasi Lembur, Nama Karyawan */}
+                <div className="bg-white">
                   {/* Title Form Lembur */}
                   <div className="text-center py-0.5 bg-white">
                     <h1
@@ -155,7 +155,7 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
 
                   {/* Tanggal Lembur Row */}
                   <div
-                    className="flex items-center px-2.5 border-t border-black"
+                    className="flex items-center px-2.5"
                     style={{ height: '14.5pt', minHeight: '14.5pt', lineHeight: '14.5pt', fontSize: '9pt' }}
                   >
                     <div className="w-[110px] shrink-0 font-semibold" style={{ color: '#000000' }}>Tanggal Lembur</div>
@@ -171,7 +171,7 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
 
                   {/* Lokasi Lembur Row */}
                   <div
-                    className="flex items-center px-2.5 border-t border-black/30"
+                    className="flex items-center px-2.5"
                     style={{ height: '14.5pt', minHeight: '14.5pt', lineHeight: '14.5pt', fontSize: '9pt' }}
                   >
                     <div className="w-[110px] shrink-0 font-semibold" style={{ color: '#000000' }}>Lokasi Lembur</div>
@@ -184,16 +184,16 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
                       <span className="font-semibold" style={{ color: '#000000' }}>Hari Libur</span>
                     </div>
                   </div>
-                </div>
 
-                {/* Nama Karyawan Row */}
-                <div
-                  className="flex items-center px-2.5 border-b border-black"
-                  style={{ height: '14.5pt', minHeight: '14.5pt', lineHeight: '14.5pt', fontSize: '9pt' }}
-                >
-                  <div className="w-[110px] shrink-0 font-semibold" style={{ color: '#000000' }}>Nama Karyawan</div>
-                  <div className="w-[14px] shrink-0 text-center font-bold" style={{ color: '#000000' }}>:</div>
-                  <div className="flex-1 font-bold uppercase" style={{ color: '#000000' }}>{data.namaKaryawan}</div>
+                  {/* Nama Karyawan Row */}
+                  <div
+                    className="flex items-center px-2.5 border-b border-black"
+                    style={{ height: '14.5pt', minHeight: '14.5pt', lineHeight: '14.5pt', fontSize: '9pt' }}
+                  >
+                    <div className="w-[110px] shrink-0 font-semibold" style={{ color: '#000000' }}>Nama Karyawan</div>
+                    <div className="w-[14px] shrink-0 text-center font-bold" style={{ color: '#000000' }}>:</div>
+                    <div className="flex-1 font-bold uppercase" style={{ color: '#000000' }}>{data.namaKaryawan}</div>
+                  </div>
                 </div>
 
                 {/* Section Header: Deskripsi Pekerjaan (Peach Background) */}
