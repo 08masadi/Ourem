@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { LogOut, Loader2 } from 'lucide-react';
+import { authClient } from '@/lib/auth-client';
+import { createClient as createBrowserSupabase } from '@/lib/supabase/client';
 import { signOutAction } from '@/actions/auth';
 
 interface LogoutButtonProps {
@@ -20,11 +22,14 @@ export function LogoutButton({ variant = 'desktop', className }: LogoutButtonPro
     setIsLoggingOut(true);
 
     try {
-      // Bersihkan data lokal sesi (kecuali cache notifikasi agar status read tidak hilang)
+      // 1. Bersihkan storage sesi di browser (localStorage & sessionStorage)
       if (typeof window !== 'undefined') {
         try {
           Object.keys(localStorage).forEach((key) => {
             if (key.startsWith('ourem_') && !key.includes('notifications')) {
+              localStorage.removeItem(key);
+            }
+            if (key.startsWith('sb-') || key.includes('supabase.auth')) {
               localStorage.removeItem(key);
             }
           });
@@ -32,15 +37,23 @@ export function LogoutButton({ variant = 'desktop', className }: LogoutButtonPro
         } catch {}
       }
 
-      // Pasang fallback pengalihan darurat jika network lambat
-      const fallbackTimer = setTimeout(() => {
-        window.location.href = '/login';
-      }, 1200);
+      // 2. Batalkan sesi secara paralel di client: Better Auth API endpoint & Supabase client
+      await Promise.allSettled([
+        authClient.signOut().catch(() => null),
+        (async () => {
+          try {
+            const supabase = createBrowserSupabase();
+            await supabase.auth.signOut();
+          } catch {}
+        })(),
+      ]);
 
-      await signOutAction();
-      clearTimeout(fallbackTimer);
+      // 3. Jalankan server action untuk membersihkan cookies server Next.js secara tuntas
+      await signOutAction().catch(() => null);
+
+      // 4. Pastikan browser diarahkan ke halaman login dengan reload bersih
+      window.location.href = '/login';
     } catch {
-      // Jika terjadi error atau redirect dari server, pastikan diarahkan ke /login
       window.location.href = '/login';
     }
   };

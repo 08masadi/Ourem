@@ -247,16 +247,57 @@ export async function signUp(
 export async function signOutAction() {
   const cookieStore = await cookies();
 
-  // 1. Langsung bersihkan cookies autentikasi di server agar sesi terhapus instan
+  // 1. Daftar semua variasi nama cookie autentikasi yang harus dibersihkan secara tuntas
+  const cookieNamesToClear = new Set<string>([
+    'better-auth.session_token',
+    '__Secure-better-auth.session_token',
+    'better-auth.session_data',
+    '__Secure-better-auth.session_data',
+    'better-auth.dont_remember',
+    '__Secure-better-auth.dont_remember',
+    'better-auth.account_data',
+    '__Secure-better-auth.account_data',
+  ]);
+
   try {
-    cookieStore.delete('better-auth.session_token');
-    cookieStore.delete('__Secure-better-auth.session_token');
+    const allCookies = cookieStore.getAll();
+    for (const c of allCookies) {
+      if (
+        c.name.includes('better-auth') ||
+        c.name.startsWith('sb-') ||
+        c.name.includes('supabase') ||
+        c.name.includes('session')
+      ) {
+        cookieNamesToClear.add(c.name);
+      }
+    }
   } catch {}
 
-  // 2. Beritahu server auth secara paralel dengan batas waktu timeout 500ms
-  // agar tidak pernah menggantung atau membuat respon aplikasi lambat
-  await Promise.race([
-    Promise.allSettled([
+  // 2. Hapus setiap cookie dengan path root '/' secara menyeluruh (baik non-secure maupun secure)
+  for (const name of cookieNamesToClear) {
+    try {
+      cookieStore.set(name, '', {
+        path: '/',
+        maxAge: 0,
+        expires: new Date(0),
+        httpOnly: true,
+        sameSite: 'lax',
+      });
+      cookieStore.set(name, '', {
+        path: '/',
+        maxAge: 0,
+        expires: new Date(0),
+        secure: true,
+        httpOnly: true,
+        sameSite: 'lax',
+      });
+      cookieStore.delete(name);
+    } catch {}
+  }
+
+  // 3. Beritahu server Better Auth dan Supabase untuk membatalkan sesi di database
+  try {
+    await Promise.allSettled([
       auth.api
         .signOut({
           headers: await headers(),
@@ -265,9 +306,8 @@ export async function signOutAction() {
       createClient()
         .then((supabase) => supabase.auth.signOut())
         .catch(() => null),
-    ]),
-    new Promise((resolve) => setTimeout(resolve, 500)),
-  ]);
+    ]);
+  } catch {}
 
   redirect('/login');
 }
