@@ -849,7 +849,7 @@ html.light .custom-scrollbar {
   }
 
   .printable-sheet {
-    position: fixed !important;
+    position: absolute !important;
     left: 0 !important;
     top: 0 !important;
     width: 210mm !important;
@@ -873,7 +873,9 @@ html.light .custom-scrollbar {
     break-after: avoid !important;
   }
 
-  .printable-sheet.border-black {
+  .printable-sheet.border-black,
+  .printable-sheet.printable-sheet-black,
+  .printable-sheet-black {
     border: 2px solid #000000 !important;
   }
 

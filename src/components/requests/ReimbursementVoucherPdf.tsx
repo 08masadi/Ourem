@@ -99,10 +99,11 @@ export default function ReimbursementVoucherPdf({
             <button
               onClick={handlePrint}
               type="button"
-              className="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+              className="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white preserve-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer border border-slate-700 shadow-sm"
+              title="Cetak Voucher (A5 Landscape)"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Cetak</span>
+              <Printer className="w-3.5 h-3.5 text-white" />
+              <span className="text-white preserve-white font-bold">Cetak</span>
             </button>
 
             <button

@@ -1617,14 +1617,14 @@ export default function RequestList({
               {!(selectedRequest.reimbursement_type === 'Lembur' || selectedRequest.account === 'Lembur' || selectedRequest.title?.startsWith('Form Lembur')) ? (
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-slate-400">Account / Kategori:</span>
-                    <p className="text-white font-semibold">
+                    <span className="text-slate-500 dark:text-slate-400">Account / Kategori:</span>
+                    <p className="text-slate-900 dark:text-white font-semibold">
                       {selectedRequest.account || selectedRequest.category}
                     </p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Department:</span>
-                    <p className="text-white font-semibold">
+                    <span className="text-slate-500 dark:text-slate-400">Department:</span>
+                    <p className="text-slate-900 dark:text-white font-semibold">
                       {!selectedRequest.department || selectedRequest.department === 'Staff OPS' ? 'Staff Operasional' : selectedRequest.department}
                     </p>
                   </div>
@@ -1632,14 +1632,14 @@ export default function RequestList({
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-slate-400">Department:</span>
-                    <p className="text-white font-semibold">
+                    <span className="text-slate-500 dark:text-slate-400">Department:</span>
+                    <p className="text-slate-900 dark:text-white font-semibold">
                       {!selectedRequest.department || selectedRequest.department === 'Staff OPS' ? 'Staff Operasional' : selectedRequest.department}
                     </p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Tanggal:</span>
-                    <p className="text-white font-semibold">
+                    <span className="text-slate-500 dark:text-slate-400">Tanggal:</span>
+                    <p className="text-slate-900 dark:text-white font-semibold">
                       {formatDateIndo(selectedRequest.request_date)}
                     </p>
                   </div>
@@ -1650,22 +1650,22 @@ export default function RequestList({
               {!(selectedRequest.reimbursement_type === 'Lembur' || selectedRequest.account === 'Lembur' || selectedRequest.title?.startsWith('Form Lembur')) ? (
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-slate-400">Tanggal:</span>
-                    <p className="text-white font-semibold">
+                    <span className="text-slate-500 dark:text-slate-400">Tanggal:</span>
+                    <p className="text-slate-900 dark:text-white font-semibold">
                       {formatDateIndo(selectedRequest.request_date)}
                     </p>
                   </div>
                   <div>
-                    <span className="text-slate-400">Pengaju:</span>
-                    <p className="text-white font-semibold">
+                    <span className="text-slate-500 dark:text-slate-400">Pengaju:</span>
+                    <p className="text-slate-900 dark:text-white font-semibold">
                       {getRequesterDisplayName(selectedRequest)}
                     </p>
                   </div>
                 </div>
               ) : (
                 <div>
-                  <span className="text-slate-400">Pengaju:</span>
-                  <p className="text-white font-semibold">
+                  <span className="text-slate-500 dark:text-slate-400">Pengaju:</span>
+                  <p className="text-slate-900 dark:text-white font-semibold">
                     {getRequesterDisplayName(selectedRequest)}
                   </p>
                 </div>
@@ -1674,16 +1674,16 @@ export default function RequestList({
               {/* Klien / Customer if present */}
               {selectedRequest.customer && (
                 <div>
-                  <span className="text-slate-400">Klien / Customer:</span>
-                  <p className="text-white font-semibold">
+                  <span className="text-slate-500 dark:text-slate-400">Klien / Customer:</span>
+                  <p className="text-slate-900 dark:text-white font-semibold">
                     {selectedRequest.customer}
                   </p>
                 </div>
               )}
 
               <div>
-                <span className="text-slate-400">Nominal:</span>
-                <p className="text-orange-400 font-bold font-mono text-sm">
+                <span className="text-slate-500 dark:text-slate-400">Nominal:</span>
+                <p className="text-orange-600 dark:text-orange-400 font-bold font-mono text-sm">
                   {(selectedRequest.reimbursement_type === 'Lembur' ||
                     selectedRequest.account === 'Lembur' ||
                     selectedRequest.title?.startsWith('Form Lembur')) &&
@@ -1695,8 +1695,8 @@ export default function RequestList({
 
               {selectedRequest.description && (
                 <div>
-                  <span className="text-slate-400">Keterangan:</span>
-                  <p className="text-slate-200 bg-slate-950 p-3 rounded-xl border border-slate-800 whitespace-pre-line leading-relaxed font-mono">
+                  <span className="text-slate-500 dark:text-slate-400 font-medium">Keterangan:</span>
+                  <p className="text-slate-900 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800 whitespace-pre-line leading-relaxed font-mono">
                     {formatDetailKeterangan(selectedRequest.description)}
                   </p>
                 </div>
@@ -1704,12 +1704,12 @@ export default function RequestList({
 
               {/* Bank Account Info for Finance */}
               {selectedRequest.profiles?.bank_account_number && (
-                <div className="p-3 bg-emerald-950/20 border border-emerald-900/30 rounded-xl">
-                  <span className="text-emerald-400 font-bold block mb-1">Rekening Pembayaran:</span>
-                  <p className="text-white">
+                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 rounded-xl">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-bold block mb-1">Rekening Pembayaran:</span>
+                  <p className="text-slate-900 dark:text-white font-medium">
                     {selectedRequest.profiles.bank_name} - {selectedRequest.profiles.bank_account_number}
                   </p>
-                  <p className="text-slate-300">a.n. {selectedRequest.profiles.bank_account_holder}</p>
+                  <p className="text-slate-700 dark:text-slate-300">a.n. {selectedRequest.profiles.bank_account_holder}</p>
                 </div>
               )}
 
@@ -1738,10 +1738,10 @@ export default function RequestList({
                 return (
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-slate-400 font-semibold flex items-center gap-1.5">
+                      <span className="text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5">
                         <span>Bukti Nota / Dokumen</span>
                         {allReceipts.length > 0 && (
-                          <span className="text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded-full font-bold">
+                          <span className="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-1.5 py-0.5 rounded-full font-bold">
                             {allReceipts.length}
                           </span>
                         )}
@@ -1762,7 +1762,7 @@ export default function RequestList({
                           >
                             <div
                               onClick={() => setViewingReceipt(url)}
-                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-slate-800 bg-slate-950 p-1 overflow-hidden cursor-pointer hover:border-orange-500 transition shadow-sm flex items-center justify-center shrink-0"
+                              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1 overflow-hidden cursor-pointer hover:border-orange-500 transition shadow-sm flex items-center justify-center shrink-0"
                               title="Klik untuk melihat foto ukuran penuh"
                             >
                               <img
@@ -1792,7 +1792,7 @@ export default function RequestList({
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="text-[10px] text-orange-400 hover:text-orange-300 font-semibold mt-1 flex items-center gap-0.5"
+                              className="text-[10px] text-orange-600 dark:text-orange-400 hover:text-orange-500 dark:hover:text-orange-300 font-semibold mt-1 flex items-center gap-0.5"
                             >
                               <span>Nota #{idx + 1}</span>
                               <ExternalLink className="w-2.5 h-2.5" />
@@ -1801,7 +1801,7 @@ export default function RequestList({
                         ))}
                       </div>
                     ) : (
-                      <p className="text-slate-500 italic bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-[11px]">
+                      <p className="text-slate-600 dark:text-slate-400 italic bg-slate-50 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-[11px]">
                         Tidak ada lampiran bukti nota.
                       </p>
                     )}

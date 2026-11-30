@@ -20,6 +20,184 @@ export function printVoucherDocument(element: HTMLElement | null, documentTitle:
 }
 
 /**
+ * Print Overtime Form directly to A5 Landscape (strictly 1 sheet of paper).
+ * - On Android app: calls Android native PrintManager.
+ * - On Desktop/Web: uses an isolated iframe strictly sized to 1 page (210mm x 148mm)
+ *   so Chrome / Edge print preview will never generate a second page.
+ */
+export function printOvertimeDocument(element: HTMLElement | null, documentTitle: string) {
+  if (typeof window === 'undefined' || !element) return;
+
+  // 1. Android App: Use native Android PrintManager
+  const androidApp = (window as any).AndroidApp;
+  if (androidApp && typeof androidApp.printDocument === 'function') {
+    androidApp.printDocument(documentTitle);
+    return;
+  }
+
+  // 2. Desktop & Standard Web Browser: Print via dedicated iframe for pure single-page A5 landscape layout
+  try {
+    const existingIframe = document.getElementById('ourem-overtime-print-iframe');
+    if (existingIframe) {
+      existingIframe.remove();
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.id = 'ourem-overtime-print-iframe';
+    iframe.style.position = 'fixed';
+    iframe.style.left = '-9999px';
+    iframe.style.top = '-9999px';
+    iframe.style.width = '210mm';
+    iframe.style.height = '148mm';
+    iframe.style.border = 'none';
+    iframe.style.opacity = '0';
+    iframe.style.pointerEvents = 'none';
+    document.body.appendChild(iframe);
+
+    const iframeDoc = iframe.contentWindow?.document;
+    if (!iframeDoc) {
+      window.print();
+      return;
+    }
+
+    // Collect all stylesheets from parent document
+    let stylesHtml = '';
+    document.querySelectorAll('link[rel="stylesheet"], style').forEach((node) => {
+      stylesHtml += node.outerHTML;
+    });
+
+    const safeTitle = (documentTitle || 'Form Lembur').replace(/[<>&"']/g, (c) => {
+      switch (c) {
+        case '<': return '&lt;';
+        case '>': return '&gt;';
+        case '&': return '&amp;';
+        case '"': return '&quot;';
+        case "'": return '&#39;';
+        default: return c;
+      }
+    });
+
+    iframeDoc.open();
+    iframeDoc.write(`
+      <!DOCTYPE html>
+      <html lang="id">
+        <head>
+          <meta charset="utf-8" />
+          <title>${safeTitle}</title>
+          ${stylesHtml}
+          <style>
+            @page {
+              size: 210mm 148mm landscape !important;
+              margin: 0 !important;
+            }
+            * {
+              box-sizing: border-box !important;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            html, body {
+              margin: 0 !important;
+              padding: 0 !important;
+              background: #ffffff !important;
+              color: #000000 !important;
+              width: 210mm !important;
+              height: 148mm !important;
+              max-width: 210mm !important;
+              max-height: 148mm !important;
+              overflow: hidden !important;
+              page-break-after: avoid !important;
+              break-after: avoid !important;
+              page-break-inside: avoid !important;
+              break-inside: avoid !important;
+              font-family: 'Calibri', 'Segoe UI', Arial, sans-serif !important;
+            }
+            .overtime-print-sheet {
+              width: 210mm !important;
+              height: 148mm !important;
+              max-height: 148mm !important;
+              margin: 0 !important;
+              padding: 4mm 5mm !important;
+              box-sizing: border-box !important;
+              background: #ffffff !important;
+              color: #000000 !important;
+              border: 2px solid #000000 !important;
+              overflow: hidden !important;
+              display: flex !important;
+              flex-direction: column !important;
+              justify-content: space-between !important;
+              page-break-after: avoid !important;
+              break-after: avoid !important;
+              page-break-inside: avoid !important;
+              break-inside: avoid !important;
+            }
+            .overtime-print-sheet * {
+              visibility: visible !important;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="overtime-print-sheet">
+            ${element.innerHTML}
+          </div>
+        </body>
+      </html>
+    `);
+    iframeDoc.close();
+
+    const doPrint = () => {
+      try {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+      } catch (err) {
+        console.error('Overtime iframe print error, falling back to window.print():', err);
+        window.print();
+      } finally {
+        setTimeout(() => {
+          iframe.remove();
+        }, 3000);
+      }
+    };
+
+    const images = Array.from(iframeDoc.images);
+    if (images.length === 0) {
+      setTimeout(doPrint, 250);
+    } else {
+      let loaded = 0;
+      let isPrinted = false;
+      const total = images.length;
+
+      const onImageLoaded = () => {
+        loaded++;
+        if (loaded >= total && !isPrinted) {
+          isPrinted = true;
+          setTimeout(doPrint, 250);
+        }
+      };
+
+      images.forEach((img) => {
+        if (img.complete) {
+          onImageLoaded();
+        } else {
+          img.onload = onImageLoaded;
+          img.onerror = onImageLoaded;
+        }
+      });
+
+      // Fallback timeout in case any image load is delayed
+      setTimeout(() => {
+        if (!isPrinted) {
+          isPrinted = true;
+          doPrint();
+        }
+      }, 1500);
+    }
+  } catch (err) {
+    console.error('printOvertimeDocument caught error, falling back to window.print():', err);
+    window.print();
+  }
+}
+
+/**
  * Print Word Reimbursement Form directly to A4 Portrait (multi-page).
  * - On Android app: calls Android native PrintManager.
  * - On Desktop/Web: uses an isolated iframe to ensure A4 multi-page with full colors and no UI clipping.

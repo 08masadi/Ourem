@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { OvertimeVoucherPrintData } from '@/types/database';
 import { Download, Printer, X, Loader2 } from 'lucide-react';
-import { printVoucherDocument, downloadVoucherPdf } from '@/lib/printUtils';
+import { printOvertimeDocument, downloadVoucherPdf } from '@/lib/printUtils';
 
 interface OvertimeVoucherPdfProps {
   data: OvertimeVoucherPrintData;
@@ -23,7 +23,7 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
   const docTitle = `Form Lembur - ${data.namaKaryawan || 'Karyawan'} (${data.tanggalLembur || ''})`;
 
   const handlePrint = () => {
-    printVoucherDocument(printRef.current, docTitle);
+    printOvertimeDocument(printRef.current, docTitle);
   };
 
   const handleDownloadPdf = async () => {
@@ -48,10 +48,11 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
             <button
               onClick={handlePrint}
               type="button"
-              className="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+              className="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white preserve-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer border border-slate-700 shadow-sm"
+              title="Cetak Form Lembur (1 Lembar A5 Landscape)"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Cetak</span>
+              <Printer className="w-3.5 h-3.5 text-white" />
+              <span className="text-white preserve-white font-bold">Cetak</span>
             </button>
 
             <button
@@ -89,7 +90,7 @@ export default function OvertimeVoucherPdf({ data, onClose }: OvertimeVoucherPdf
           {/* Printable Sheet formatted specifically for A5 Landscape (210mm x 148mm ratio) */}
           <div
             ref={printRef}
-            className="printable-sheet printable-sheet-black bg-white text-black p-4 shadow-2xl relative flex flex-col justify-between"
+            className="printable-sheet printable-sheet-black border-black bg-white text-black p-4 shadow-2xl relative flex flex-col justify-between"
             style={{
               width: '100%',
               maxWidth: '780px',
