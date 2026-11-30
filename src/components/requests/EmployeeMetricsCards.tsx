@@ -391,23 +391,23 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
           onClick={() => setSelectedCategory(null)}
         >
           <div
-            className="bg-white dark:bg-slate-900 border-0 shadow-2xl rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Bar Rekapan */}
-            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800/60 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 sticky top-0 z-10">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800/60 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 sticky top-0 z-10">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <span id="rekapan-modal-title" className="text-sm sm:text-base font-bold text-white flex items-center gap-2 flex-wrap">
+                <span id="rekapan-modal-title" className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
                   <span>Daftar Rekapan Klaim:</span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                       selectedCategory === 'petty_cash'
-                        ? 'text-orange-400 bg-orange-500/10 border border-orange-500/30'
+                        ? 'text-orange-600 dark:text-orange-400 bg-orange-500/10 border border-orange-500/30'
                         : selectedCategory === 'voucher'
-                        ? 'text-amber-400 bg-amber-500/10 border border-amber-500/30'
+                        ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30'
                         : selectedCategory === 'lembur'
-                        ? 'text-purple-400 bg-purple-500/10 border border-purple-500/30'
-                        : 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/30'
+                        ? 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border border-purple-500/30'
+                        : 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30'
                     }`}
                   >
                     {selectedCategory === 'petty_cash'
@@ -418,7 +418,7 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
                       ? 'Form Lembur'
                       : 'Telah Disetujui'}
                   </span>
-                  <span className="text-xs text-slate-400 font-normal">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">
                     ({rekapanRows.length} data)
                   </span>
                 </span>
@@ -427,7 +427,7 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
               <button
                 type="button"
                 onClick={() => setSelectedCategory(null)}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
                 title="Tutup Rekapan (Esc)"
                 aria-label="Tutup Rekapan"
               >
@@ -436,11 +436,11 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
             </div>
 
             {/* Isi Tabel Rekapan: HANYA Kolom Tanggal, Jenis, Account, Nominal, dan Status */}
-            <div className="p-4 sm:p-5 overflow-y-auto max-h-[65vh] custom-scrollbar">
-              <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/50">
+            <div className="p-4 sm:p-5 overflow-y-auto max-h-[65vh] custom-scrollbar bg-slate-50/50 dark:bg-slate-900/50">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/50 shadow-sm">
                 <table className="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr className="bg-slate-950 text-slate-300 font-bold border-b border-slate-800 text-[11px] sm:text-xs uppercase tracking-wider">
+                    <tr className="bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800 text-[11px] sm:text-xs uppercase tracking-wider">
                       <th className="py-2.5 px-3 sm:px-4 whitespace-nowrap">Tanggal</th>
                       <th className="py-2.5 px-3 sm:px-4 whitespace-nowrap">Jenis</th>
                       <th className="py-2.5 px-3 sm:px-4 whitespace-nowrap">Account</th>
@@ -448,15 +448,15 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
                       <th className="py-2.5 px-3 sm:px-4 whitespace-nowrap text-center">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
                     {rekapanRows.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-12 text-center text-slate-400">
+                        <td colSpan={5} className="py-12 text-center text-slate-500 dark:text-slate-400">
                           <div className="flex flex-col items-center justify-center gap-2">
-                            <div className="w-10 h-10 rounded-full bg-slate-800/80 flex items-center justify-center text-slate-500">
+                            <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-400 dark:text-slate-500">
                               <FileText className="w-5 h-5" />
                             </div>
-                            <span className="text-xs font-medium text-slate-400">
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                               Tidak ada pengajuan aktif dalam kategori ini.
                             </span>
                           </div>
@@ -464,9 +464,9 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
                       </tr>
                     ) : (
                       rekapanRows.map((row) => (
-                        <tr key={row.id} className="hover:bg-slate-800/40 transition">
+                        <tr key={row.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                           {/* 1. Tanggal */}
-                          <td className="py-2.5 px-3 sm:px-4 text-slate-300 font-mono whitespace-nowrap">
+                          <td className="py-2.5 px-3 sm:px-4 text-slate-600 dark:text-slate-300 font-mono whitespace-nowrap">
                             {row.tanggal}
                           </td>
 
@@ -475,10 +475,10 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
                             <span
                               className={`font-semibold ${
                                 row.jenis === 'Lembur'
-                                  ? 'text-purple-400'
+                                  ? 'text-purple-600 dark:text-purple-400'
                                   : row.jenis === 'Voucher'
-                                  ? 'text-amber-400'
-                                  : 'text-orange-400'
+                                  ? 'text-amber-600 dark:text-amber-400'
+                                  : 'text-orange-600 dark:text-orange-400'
                               }`}
                             >
                               {row.jenis}
@@ -486,34 +486,36 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
                           </td>
 
                           {/* 3. Account */}
-                          <td className="py-2.5 px-3 sm:px-4 text-white font-medium whitespace-nowrap">
+                          <td className="py-2.5 px-3 sm:px-4 text-slate-900 dark:text-white font-medium whitespace-nowrap">
                             {row.account}
                           </td>
 
                           {/* 4. Nominal */}
-                          <td className="py-2.5 px-3 sm:px-4 text-right font-mono font-bold text-orange-400 whitespace-nowrap">
-                            {formatRupiah(row.nominal)}
+                          <td className="py-2.5 px-3 sm:px-4 text-right font-mono font-bold text-orange-600 dark:text-orange-400 whitespace-nowrap">
+                            {row.jenis === 'Lembur' && Number(row.nominal) <= 1
+                              ? '-'
+                              : formatRupiah(row.nominal)}
                           </td>
 
                           {/* 5. Status */}
                           <td className="py-2.5 px-3 sm:px-4 text-center whitespace-nowrap">
                             {row.statusType === 'pending' && (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30">
                                 Menunggu Approval
                               </span>
                             )}
                             {row.statusType === 'unpaid' && (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">
                                 Siap Dicairkan (UNPAID)
                               </span>
                             )}
                             {row.statusType === 'paid' && (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-300 border border-teal-500/30">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-500/30">
                                 Sudah Ditransfer (PAID)
                               </span>
                             )}
                             {row.statusType === 'rejected' && (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30">
                                 Ditolak
                               </span>
                             )}
@@ -524,17 +526,17 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
                   </tbody>
                   {rekapanRows.length > 0 && (
                     <tfoot>
-                      <tr className="bg-slate-950 font-bold border-t-2 border-slate-700">
+                      <tr className="bg-slate-50 dark:bg-slate-950 font-bold border-t-2 border-slate-200 dark:border-slate-700">
                         <td
                           colSpan={3}
-                          className="py-2.5 px-3 sm:px-4 text-slate-300 text-right uppercase tracking-wider text-xs"
+                          className="py-2.5 px-3 sm:px-4 text-slate-700 dark:text-slate-300 text-right uppercase tracking-wider text-xs"
                         >
                           Total Nominal:
                         </td>
-                        <td className="py-2.5 px-3 sm:px-4 text-right font-mono text-sm font-black text-white whitespace-nowrap">
+                        <td className="py-2.5 px-3 sm:px-4 text-right font-mono text-sm font-black text-slate-900 dark:text-white whitespace-nowrap">
                           {formatRupiah(totalNominalRekapan)}
                         </td>
-                        <td className="py-2.5 px-3 sm:px-4 text-center text-xs text-slate-400 whitespace-nowrap">
+                        <td className="py-2.5 px-3 sm:px-4 text-center text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
                           {rekapanRows.length} item
                         </td>
                       </tr>
@@ -545,14 +547,14 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
             </div>
 
             {/* Modal Footer */}
-            <div className="px-5 py-3.5 bg-slate-950 border-t border-slate-800 flex items-center justify-between">
-              <span className="text-xs text-slate-400 font-mono">
-                Total Nominal: <strong className="text-white">{formatRupiah(totalNominalRekapan)}</strong>
+            <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span className="text-xs text-slate-600 dark:text-slate-400 font-mono">
+                Total Nominal: <strong className="text-slate-900 dark:text-white font-bold">{formatRupiah(totalNominalRekapan)}</strong>
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedCategory(null)}
-                className="min-h-[38px] px-6 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-white text-xs font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                className="min-h-[38px] px-6 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 active:scale-95 text-slate-800 dark:text-white text-xs font-bold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
               >
                 Tutup
               </button>
