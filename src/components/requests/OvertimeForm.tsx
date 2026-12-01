@@ -165,30 +165,30 @@ export default function OvertimeForm({ userProfile }: OvertimeFormProps) {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Top Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 p-6 sm:p-8 text-white shadow-xl">
+      <div className="role-banner relative overflow-hidden rounded-2xl bg-gradient-to-br from-stone-900 via-stone-900 to-amber-950/90 border border-amber-800/30 p-5 sm:p-6 text-white">
         <div className="relative z-10">
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white preserve-white banner-title-white" style={{ color: '#ffffff', textShadow: 'none', filter: 'none', WebkitTextFillColor: '#ffffff' }}>
+          <h1 className="text-xl sm:text-2xl font-semibold text-white preserve-white banner-title-white">
             Pengajuan Form Lembur
           </h1>
-          <p className="text-xs sm:text-sm text-orange-100 mt-1 max-w-xl banner-subtext-white" style={{ color: '#ffedd5', textShadow: 'none', filter: 'none', WebkitTextFillColor: '#ffedd5' }}>
+          <p className="text-xs sm:text-sm text-stone-300 mt-1 max-w-xl">
             Isi formulir lembur di bawah ini. Dokumen resmi PT. Citra Sari Kencana akan dibuat secara otomatis dan dapat langsung diekspor ke PDF.
           </p>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-semibold flex items-center gap-2.5">
-          <AlertCircle className="w-4 h-4 shrink-0 text-rose-500 dark:text-rose-400" />
+        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs font-medium flex items-center gap-2.5">
+          <AlertCircle strokeWidth={1.5} className="w-4 h-4 shrink-0 text-rose-500 dark:text-rose-400" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Main Form Container */}
-      <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 border-0 shadow-md shadow-slate-200/50 dark:shadow-2xl rounded-3xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
         {/* Section 1: Informasi Waktu & Karyawan */}
         <div>
-          <h2 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider mb-3 border-b border-slate-100 dark:border-slate-800/60 pb-1.5">
-            1. Informasi Umum & Waktu Lembur
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 border-b border-slate-100 dark:border-slate-800 pb-2">
+            1. Informasi umum & waktu lembur
           </h2>
 
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
@@ -221,14 +221,14 @@ export default function OvertimeForm({ userProfile }: OvertimeFormProps) {
                 <button
                   type="button"
                   onClick={() => setTipeHari('hari kerja')}
-                  className={`py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-200 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors duration-150 flex items-center justify-center gap-1.5 cursor-pointer ${
                     tipeHari === 'hari kerja'
-                      ? 'bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-500/20 dark:text-orange-400 dark:border-orange-500/50 shadow-sm'
-                      : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-500/20 dark:text-orange-400 dark:border-orange-500/50'
+                      : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center text-[9px] ${
-                    tipeHari === 'hari kerja' ? 'border-orange-500 bg-orange-500 text-white font-black' : 'border-slate-400'
+                  <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center text-[10px] ${
+                    tipeHari === 'hari kerja' ? 'border-orange-500 bg-orange-500 text-white font-semibold' : 'border-slate-400'
                   }`}>
                     {tipeHari === 'hari kerja' ? '✓' : ''}
                   </span>
@@ -238,14 +238,14 @@ export default function OvertimeForm({ userProfile }: OvertimeFormProps) {
                 <button
                   type="button"
                   onClick={() => setTipeHari('hari libur')}
-                  className={`py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-200 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors duration-150 flex items-center justify-center gap-1.5 cursor-pointer ${
                     tipeHari === 'hari libur'
-                      ? 'bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-500/20 dark:text-orange-400 dark:border-orange-500/50 shadow-sm'
-                      : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-500/20 dark:text-orange-400 dark:border-orange-500/50'
+                      : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center text-[9px] ${
-                    tipeHari === 'hari libur' ? 'border-orange-500 bg-orange-500 text-white font-black' : 'border-slate-400'
+                  <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center text-[10px] ${
+                    tipeHari === 'hari libur' ? 'border-orange-500 bg-orange-500 text-white font-semibold' : 'border-slate-400'
                   }`}>
                     {tipeHari === 'hari libur' ? '✓' : ''}
                   </span>

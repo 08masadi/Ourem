@@ -34,33 +34,33 @@ export default async function DashboardLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Desktop Top Header Bar with Notification Bell */}
-        <header className="hidden md:flex items-center justify-between px-6 lg:px-8 py-3.5 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
+        <header className="hidden md:flex items-center justify-between px-6 lg:px-8 h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 sticky top-0 z-30">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Ouffice Reimbursement &bull;{' '}
-              <span className="text-slate-900 dark:text-white capitalize font-bold">
-                {role === 'director' ? 'Director Workspace' : role === 'finance' ? 'Finance Workspace' : 'Employee Workspace'}
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Ouffice Reimbursement &middot;{' '}
+              <span className="text-slate-900 dark:text-slate-100 font-semibold">
+                {role === 'director' ? 'Direksi' : role === 'finance' ? 'Keuangan' : 'Karyawan'}
               </span>
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {/* Notification Bell on Desktop */}
             <NotificationBell role={role} />
 
-            {/* Profile Pill */}
+            {/* Profile Link */}
             <Link
               href="/profile"
-              className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800/60 transition group shadow-sm"
+              className="flex items-center gap-2 h-8 px-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition-colors duration-150 group"
             >
-              <div className="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white text-[10px] font-bold shrink-0">
+              <div className="w-5 h-5 rounded-md overflow-hidden bg-orange-600 flex items-center justify-center text-white text-[11px] font-medium shrink-0">
                 {avatarUrl ? (
                   <img src={avatarUrl} alt={userName} className="w-full h-full object-cover" />
                 ) : (
                   userName.charAt(0).toUpperCase()
                 )}
               </div>
-              <span className="text-xs font-bold text-slate-900 dark:text-slate-200 group-hover:text-orange-600 dark:group-hover:text-white truncate max-w-[140px]">
+              <span className="text-xs font-medium text-slate-800 dark:text-slate-200 group-hover:text-slate-950 dark:group-hover:text-white truncate max-w-[140px]">
                 {userName}
               </span>
             </Link>
@@ -70,21 +70,21 @@ export default async function DashboardLayout({
           </div>
         </header>
 
-        {/* Mobile / Android Header with Transparent 2x Logo & Notification Bell */}
-        <header className="md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white px-4 py-2.5 shadow-sm flex justify-between items-center sticky top-0 z-40">
+        {/* Mobile / Android Header with Transparent Logo & Notification Bell */}
+        <header className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white px-4 h-14 flex justify-between items-center sticky top-0 z-40">
           <div className="flex items-center gap-2.5">
             <img
               src="/ouffice-logo-white.png"
               alt="Ouffice.co.id"
-              className="logo-dark h-8 sm:h-9 w-auto object-contain"
+              className="logo-dark h-8 w-auto object-contain"
             />
             <img
               src="/ouffice-logo.png"
               alt="Ouffice.co.id"
-              className="logo-light h-8 sm:h-9 w-auto object-contain"
+              className="logo-light h-8 w-auto object-contain"
             />
-            <span className="text-[11px] font-bold text-slate-400 border-l border-slate-700 pl-2.5">
-              Ourem Gen 2
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 border-l border-slate-200 dark:border-slate-800 pl-2.5">
+              Ourem
             </span>
           </div>
 
@@ -92,7 +92,7 @@ export default async function DashboardLayout({
             {/* Notification Bell on Mobile */}
             <NotificationBell role={role} />
 
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 capitalize">
+            <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 capitalize">
               {role}
             </span>
             <LogoutButton variant="mobile" />

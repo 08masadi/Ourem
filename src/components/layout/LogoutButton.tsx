@@ -67,13 +67,13 @@ export function LogoutButton({ variant = 'desktop', className }: LogoutButtonPro
         title="Keluar"
         className={
           className ||
-          'w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-rose-400 flex items-center justify-center transition border border-slate-700/60 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed'
+          'w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-rose-600 dark:text-rose-400 flex items-center justify-center transition-colors duration-150 border border-slate-200 dark:border-slate-700/60 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed'
         }
       >
         {isLoggingOut ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-400" />
+          <Loader2 strokeWidth={1.5} className="w-4 h-4 animate-spin text-rose-600 dark:text-rose-400" />
         ) : (
-          <LogOut className="w-3.5 h-3.5" />
+          <LogOut strokeWidth={1.5} className="w-4 h-4" />
         )}
       </button>
     );
@@ -87,18 +87,18 @@ export function LogoutButton({ variant = 'desktop', className }: LogoutButtonPro
         disabled={isLoggingOut}
         className={
           className ||
-          'w-full py-2.5 px-4 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed'
+          'w-full py-2.5 px-4 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-medium transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed'
         }
       >
         {isLoggingOut ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin text-rose-400" />
-            <span>Sedang Keluar...</span>
+            <Loader2 strokeWidth={1.5} className="w-4 h-4 animate-spin text-rose-500" />
+            <span>Sedang keluar</span>
           </>
         ) : (
           <>
-            <LogOut className="w-4 h-4" />
-            <span>Keluar dari Akun</span>
+            <LogOut strokeWidth={1.5} className="w-4 h-4" />
+            <span>Keluar dari akun</span>
           </>
         )}
       </button>
@@ -114,17 +114,17 @@ export function LogoutButton({ variant = 'desktop', className }: LogoutButtonPro
       title="Keluar Akun"
       className={
         className ||
-        'flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/25 text-rose-400 hover:text-rose-300 text-xs font-semibold transition cursor-pointer shadow-sm disabled:opacity-70 disabled:cursor-not-allowed'
+        'flex items-center gap-1.5 h-8 px-3 rounded-lg bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-medium transition-colors duration-150 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed'
       }
     >
       {isLoggingOut ? (
         <>
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-          <span>Keluar...</span>
+          <Loader2 strokeWidth={1.5} className="w-3.5 h-3.5 animate-spin" />
+          <span>Keluar</span>
         </>
       ) : (
         <>
-          <LogOut className="w-3.5 h-3.5" />
+          <LogOut strokeWidth={1.5} className="w-3.5 h-3.5" />
           <span>Keluar</span>
         </>
       )}

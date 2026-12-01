@@ -85,16 +85,16 @@ export default async function EmployeeDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Top Banner with Total Unpaid Claim Balance & Profile Photo on Right */}
-      <div className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 rounded-3xl p-5 sm:p-6 text-white shadow-xl flex flex-row justify-between items-center gap-4">
+      <div className="role-banner bg-gradient-to-br from-stone-900 via-stone-900 to-amber-950/90 border border-amber-800/30 rounded-2xl p-5 sm:p-6 text-white flex flex-row justify-between items-center gap-4">
         {/* Left: Saldo Belum Dicairkan */}
         <div className="space-y-1">
-          <div className="text-xs sm:text-sm font-bold text-orange-100 uppercase tracking-wider banner-subtext-white" style={{ color: '#ffedd5', textShadow: 'none', filter: 'none', WebkitTextFillColor: '#ffedd5' }}>
-            Total Saldo Belum Dicairkan
+          <div className="text-xs sm:text-sm font-medium text-amber-200">
+            Total saldo belum dicairkan
           </div>
-          <div className="text-2xl sm:text-4xl lg:text-5xl font-black text-white font-mono tracking-tight preserve-white banner-nominal-white" style={{ color: '#ffffff', textShadow: 'none', filter: 'none', WebkitTextFillColor: '#ffffff' }}>
+          <div className="text-2xl sm:text-4xl font-semibold text-white font-mono tabular-nums preserve-white banner-nominal-white">
             {formatRupiah(totalUnpaidNominal)}
           </div>
-          <div className="text-xs text-orange-100/90 font-medium banner-subtext-white" style={{ color: '#ffedd5', textShadow: 'none', filter: 'none', WebkitTextFillColor: '#ffedd5' }}>
+          <div className="text-xs text-stone-300 font-normal">
             {unpaidRequests.length} pengajuan belum dicairkan
           </div>
         </div>
