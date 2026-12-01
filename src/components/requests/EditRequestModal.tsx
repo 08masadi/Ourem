@@ -450,136 +450,154 @@ export default function EditRequestModal({
     <div className="fixed inset-0 z-[70] overflow-y-auto bg-black/85 backdrop-blur-sm">
       <div className="flex min-h-full items-start justify-center p-3 sm:p-6 pb-28 sm:pb-8">
         <div className="relative w-full max-w-3xl bg-white dark:bg-slate-900 border-0 rounded-3xl p-5 sm:p-8 shadow-2xl my-4 sm:my-8 mb-24 sm:mb-8">
-          {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800/60 mb-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-orange-50 dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0 bg-clip-padding overflow-hidden shadow-none">
-              <Building className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                Edit Pengajuan Reimbursement
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Perbarui akun beban, rincian customer, nominal, dan bukti nota
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            type="button"
-            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer hover:scale-105 active:scale-95"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2.5">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Jenis Reimbursement Toggle */}
-        <div className="mb-4 sm:mb-5">
-          <label className="block text-xs sm:text-sm font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-orange-400" />
-            <span>Pilih Jenis Reimbursement:</span>
-          </label>
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => handleTypeChange('Petty Cash')}
-              className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between cursor-pointer ${
-                reimbursementType === 'Petty Cash'
-                  ? 'border-orange-500 bg-orange-500/10'
-                  : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
-              }`}
-            >
-              <span className="text-xs sm:text-sm font-extrabold text-white">PETTY CASH</span>
-              <span className="text-[11px] text-slate-400 mt-0.5">
-                Kas kecil harian (Bensin, Parkir, Tol)
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleTypeChange('Voucher')}
-              className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between cursor-pointer ${
-                reimbursementType === 'Voucher'
-                  ? 'border-amber-500 bg-amber-500/10'
-                  : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
-              }`}
-            >
-              <span className="text-xs sm:text-sm font-extrabold text-white">VOUCHER</span>
-              <span className="text-[11px] text-slate-400 mt-0.5">
-                Biaya non-transport (Material, Konsumsi)
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-          {/* Department, Tanggal & RF Number (RF Number & Describe Purpose khusus Finance) */}
-          <div className={`grid grid-cols-2 ${isFinance ? 'sm:grid-cols-3' : ''} gap-2.5 sm:gap-4`}>
-            <div>
-              <label className="block text-xs sm:text-sm font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
-                <span className="truncate">Department</span>
-                <span className="text-[10px] sm:text-xs text-slate-400 font-normal flex items-center gap-0.5 shrink-0">
-                  <Lock className="w-3 h-3" />
-                  Terkunci
-                </span>
-              </label>
-              <div className="relative">
-                <input
-                  type="text"
-                  disabled
-                  readOnly
-                  value={department}
-                  className="w-full pl-8 pr-3 py-2.5 sm:pl-9 sm:pr-3.5 sm:py-3 bg-slate-950/70 border border-slate-800 rounded-xl text-sm text-slate-200 font-semibold cursor-not-allowed select-none opacity-90 truncate"
-                />
-                <Briefcase className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input type="hidden" name="department" value={department} />
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+            {/* Frozen / Sticky Top Section */}
+            <div className="sticky top-0 z-20 -mx-5 sm:-mx-8 -mt-5 sm:-mt-8 px-5 sm:px-8 pt-5 sm:pt-8 pb-4 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800/80 rounded-t-3xl shadow-[0_4px_12px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_6px_16px_-4px_rgba(0,0,0,0.65)] space-y-4">
+              {/* Header */}
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/60">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-orange-50 dark:bg-orange-500/15 border border-orange-200 dark:border-orange-500/30 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0 bg-clip-padding overflow-hidden shadow-none">
+                    <Building className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                      Edit Pengajuan Reimbursement
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      Perbarui akun beban, rincian customer, nominal, dan bukti nota
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={onClose}
+                  type="button"
+                  className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer hover:scale-105 active:scale-95"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs sm:text-sm font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-                <span className="truncate">Tanggal</span>
-              </label>
-              <input
-                type="date"
-                required
-                value={requestDate}
-                onChange={(e) => setRequestDate(e.target.value)}
-                onClick={(e) => {
-                  try {
-                    e.currentTarget.showPicker?.();
-                  } catch {}
-                }}
-                className="w-full px-3 py-2.5 sm:px-3.5 sm:py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
-                style={{ colorScheme: 'dark' }}
-              />
-            </div>
+              {error && (
+                <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-rose-500 dark:text-rose-400" />
+                  <span>{error}</span>
+                </div>
+              )}
 
-            {isFinance && (
-              <div className="col-span-2 sm:col-span-1">
-                <label className="block text-xs sm:text-sm font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-                  <span className="truncate">RF Number</span>
+              {/* Jenis Reimbursement Toggle */}
+              <div>
+                <label className="block text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+                  <Layers className="w-4 h-4 text-orange-500 dark:text-orange-400" />
+                  <span>Pilih Jenis Reimbursement:</span>
                 </label>
-                <input
-                  type="text"
-                  value={rfNumber}
-                  onChange={(e) => setRfNumber(e.target.value)}
-                  placeholder="RF-DDMMYYYY/XXX"
-                  className="w-full px-3 py-2.5 sm:px-3.5 sm:py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-orange-500"
-                />
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleTypeChange('Petty Cash')}
+                    className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between cursor-pointer ${
+                      reimbursementType === 'Petty Cash'
+                        ? 'border-orange-500 bg-orange-50/90 dark:bg-orange-500/10'
+                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs sm:text-sm font-extrabold ${
+                        reimbursementType === 'Petty Cash'
+                          ? 'text-orange-600 dark:text-orange-400'
+                          : 'text-slate-900 dark:text-white'
+                      }`}
+                    >
+                      PETTY CASH
+                    </span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                      Kas kecil harian (Bensin, Parkir, Tol)
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleTypeChange('Voucher')}
+                    className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between cursor-pointer ${
+                      reimbursementType === 'Voucher'
+                        ? 'border-amber-500 bg-amber-50/90 dark:bg-amber-500/10'
+                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs sm:text-sm font-extrabold ${
+                        reimbursementType === 'Voucher'
+                          ? 'text-amber-600 dark:text-amber-400'
+                          : 'text-slate-900 dark:text-white'
+                      }`}
+                    >
+                      VOUCHER
+                    </span>
+                    <span className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                      Biaya non-transport (Material, Konsumsi)
+                    </span>
+                  </button>
+                </div>
               </div>
-            )}
-          </div>
+
+              {/* Department, Tanggal & RF Number (RF Number khusus Finance) */}
+              <div className={`grid grid-cols-2 ${isFinance ? 'sm:grid-cols-3' : ''} gap-2.5 sm:gap-4`}>
+                <div>
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-300 mb-1.5 flex items-center justify-between">
+                    <span className="truncate">Department</span>
+                    <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-normal flex items-center gap-0.5 shrink-0">
+                      <Lock className="w-3 h-3" />
+                      Terkunci
+                    </span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      disabled
+                      readOnly
+                      value={department}
+                      className="w-full pl-8 pr-3 py-2.5 sm:pl-9 sm:pr-3.5 sm:py-3 bg-slate-100 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-slate-200 font-semibold cursor-not-allowed select-none opacity-90 truncate"
+                    />
+                    <Briefcase className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input type="hidden" name="department" value={department} />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-orange-500 dark:text-orange-400 shrink-0" />
+                    <span className="truncate">Tanggal</span>
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={requestDate}
+                    onChange={(e) => setRequestDate(e.target.value)}
+                    onClick={(e) => {
+                      try {
+                        e.currentTarget.showPicker?.();
+                      } catch {}
+                    }}
+                    className="w-full px-3 py-2.5 sm:px-3.5 sm:py-3 bg-white dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer"
+                  />
+                </div>
+
+                {isFinance && (
+                  <div className="col-span-2 sm:col-span-1">
+                    <label className="block text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-orange-500 dark:text-orange-400 shrink-0" />
+                      <span className="truncate">RF Number</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={rfNumber}
+                      onChange={(e) => setRfNumber(e.target.value)}
+                      placeholder="RF-DDMMYYYY/XXX"
+                      className="w-full px-3 py-2.5 sm:px-3.5 sm:py-3 bg-white dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 rounded-xl text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
 
           {/* Describe Purpose (Khusus Akun Finance) */}
           {isFinance && (
