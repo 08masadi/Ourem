@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f0f10;
-  --foreground: #ededed;
-  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+  --background: #020617;
+  --foreground: #f8fafc;
 
   /* Default Dark Mode Slate Palette */
   --color-slate-950: #020618;
@@ -1015,24 +1014,12 @@ html.light .custom-scrollbar {
 .banner-title-white,
 .banner-nominal-white,
 .preserve-white,
-.role-banner h1,
-.role-banner .preserve-white,
-.role-banner .banner-title-white,
-.role-banner .banner-nominal-white,
 html.light .banner-title-white,
 html.light .banner-nominal-white,
 html.light .preserve-white,
-html.light .role-banner h1,
-html.light .role-banner .preserve-white,
-html.light .role-banner .banner-title-white,
-html.light .role-banner .banner-nominal-white,
 :root:not(.dark) .banner-title-white,
 :root:not(.dark) .banner-nominal-white,
 :root:not(.dark) .preserve-white,
-:root:not(.dark) .role-banner h1,
-:root:not(.dark) .role-banner .preserve-white,
-:root:not(.dark) .role-banner .banner-title-white,
-:root:not(.dark) .role-banner .banner-nominal-white,
 [class*="from-orange-"] h1,
 [class*="from-orange-"] .preserve-white,
 [class*="from-orange-"] .banner-title-white,
@@ -1063,9 +1050,6 @@ html.light [class*="from-cyan-"] .banner-nominal-white,
   -webkit-text-fill-color: #ffffff !important;
 }
 
-.role-banner .banner-subtext-white,
-html.light .role-banner .banner-subtext-white,
-:root:not(.dark) .role-banner .banner-subtext-white,
 [class*="from-orange-"] .banner-subtext-white,
 html.light [class*="from-orange-"] .banner-subtext-white,
 :root:not(.dark) [class*="from-orange-"] .banner-subtext-white {
@@ -1073,42 +1057,6 @@ html.light [class*="from-orange-"] .banner-subtext-white,
   text-shadow: none !important;
   filter: none !important;
   -webkit-text-fill-color: #ffedd5 !important;
-}
-
-.role-banner .text-amber-200,
-html.light .role-banner .text-amber-200,
-:root:not(.dark) .role-banner .text-amber-200 {
-  color: #fde68a !important;
-  text-shadow: none !important;
-  filter: none !important;
-  -webkit-text-fill-color: #fde68a !important;
-}
-
-.role-banner .text-stone-300,
-html.light .role-banner .text-stone-300,
-:root:not(.dark) .role-banner .text-stone-300 {
-  color: #d6d3d1 !important;
-  text-shadow: none !important;
-  filter: none !important;
-  -webkit-text-fill-color: #d6d3d1 !important;
-}
-
-.role-banner .text-emerald-200,
-html.light .role-banner .text-emerald-200,
-:root:not(.dark) .role-banner .text-emerald-200 {
-  color: #a7f3d0 !important;
-  text-shadow: none !important;
-  filter: none !important;
-  -webkit-text-fill-color: #a7f3d0 !important;
-}
-
-.role-banner .text-emerald-300,
-html.light .role-banner .text-emerald-300,
-:root:not(.dark) .role-banner .text-emerald-300 {
-  color: #6ee7b7 !important;
-  text-shadow: none !important;
-  filter: none !important;
-  -webkit-text-fill-color: #6ee7b7 !important;
 }
 
 [class*="from-cyan-"] .text-cyan-200,

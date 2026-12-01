@@ -347,7 +347,7 @@ export default function ProfilePage() {
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">Profil & Pengaturan Akun</h1>
+        <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Profil & Pengaturan Akun</h1>
         <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
           Kelola foto profil, tanda tangan resmi, data diri, dan rekening bank
         </p>
@@ -386,14 +386,14 @@ export default function ProfilePage() {
       />
 
       {/* Profile Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+      <div className="bg-slate-900 border-0 shadow-md shadow-slate-200/50 dark:shadow-2xl rounded-3xl p-6 sm:p-8 space-y-6">
         {/* User Identity info dengan FRAME BULAT UPLOAD FOTO */}
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 border-b border-slate-100 dark:border-slate-800 pb-6">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 border-b border-slate-100 dark:border-slate-800/60 pb-6">
           {/* Frame Bulat Avatar (Klik untuk melihat tampilan besar) */}
           <div className="relative group shrink-0">
             <div
               onClick={() => setShowLargeAvatar(true)}
-              className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-slate-300 dark:border-slate-700 hover:border-orange-500 overflow-hidden relative cursor-pointer bg-slate-950 transition-colors duration-150 flex items-center justify-center"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-orange-500 hover:border-orange-400 shadow-xl shadow-orange-500/30 ring-2 ring-orange-500/20 overflow-hidden relative cursor-pointer bg-slate-950 transition-all flex items-center justify-center group-hover:scale-105 active:scale-95"
               title="Klik untuk perbesar foto profil"
             >
               {previewAvatar ? (
@@ -403,7 +403,7 @@ export default function ProfilePage() {
                   className="w-full h-full object-cover rounded-full"
                 />
               ) : (
-                <div className="w-full h-full bg-orange-600 flex items-center justify-center text-white text-3xl font-semibold rounded-full">
+                <div className="w-full h-full bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 flex items-center justify-center text-white text-3xl font-black rounded-full">
                   {profile?.full_name ? profile.full_name.charAt(0).toUpperCase() : 'U'}
                 </div>
               )}
@@ -662,16 +662,16 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={isPending}
-              className="h-9 px-5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-medium rounded-lg transition-colors duration-150 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="py-2.5 px-6 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white text-xs font-bold rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-              <span>Simpan perubahan</span>
+              <span>Simpan Perubahan</span>
             </button>
           </div>
         </form>
 
         {/* Logout Button */}
-        <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
+        <div className="pt-6 border-t border-slate-100 dark:border-slate-800/60">
           <LogoutButton variant="profile" />
         </div>
       </div>
@@ -689,27 +689,27 @@ export default function ProfilePage() {
       {/* Modal Tampilan Foto Profil Besar */}
       {showLargeAvatar && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={() => setShowLargeAvatar(false)}
         >
           <div
-            className="relative max-w-sm w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col items-center text-center"
+            className="relative max-w-sm sm:max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center text-center animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setShowLargeAvatar(false)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors duration-150 flex items-center justify-center cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition cursor-pointer"
               title="Tutup"
             >
-              <X strokeWidth={1.5} className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-xs font-medium text-slate-400 mb-5">
-              Foto profil akun
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-5">
+              Foto Profil Akun
             </h3>
 
-            <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full border-2 border-slate-700 overflow-hidden bg-slate-950 flex items-center justify-center mb-4">
+            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-orange-500 shadow-2xl shadow-orange-950/60 overflow-hidden bg-slate-950 flex items-center justify-center mb-4">
               {previewAvatar ? (
                 <img
                   src={previewAvatar}
@@ -717,7 +717,7 @@ export default function ProfilePage() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-orange-600 flex items-center justify-center text-white text-5xl font-semibold">
+                <div className="w-full h-full bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 flex items-center justify-center text-white text-6xl font-black">
                   {profile?.full_name ? profile.full_name.charAt(0).toUpperCase() : 'U'}
                 </div>
               )}

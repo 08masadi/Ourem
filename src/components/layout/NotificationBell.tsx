@@ -231,25 +231,26 @@ export default function NotificationBell({ role }: NotificationBellProps) {
           if (!isOpen) loadNotifications();
         }}
         aria-label="Lonceng Notifikasi"
-        className={`relative w-8 h-8 rounded-lg transition-colors duration-150 flex items-center justify-center cursor-pointer ${
+        className={`relative p-2 rounded-xl transition duration-150 flex items-center justify-center cursor-pointer ${
           isOpen
-            ? 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30'
-            : 'bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
+            ? 'bg-orange-500/20 text-orange-600 dark:text-orange-400 border border-orange-500/40 shadow-lg shadow-orange-950/30'
+            : 'bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 shadow-sm'
         }`}
       >
-        <Bell strokeWidth={1.5} className="w-4 h-4" />
+        <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
 
         {/* Unread Badge Indicator */}
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-600 text-[10px] font-medium text-white tabular-nums">
-            {unreadCount > 9 ? '9+' : unreadCount}
+          <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-[9px] font-black text-white shadow-md shadow-rose-950/50">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-60"></span>
+            <span className="relative">{unreadCount > 9 ? '9+' : unreadCount}</span>
           </span>
         )}
       </button>
 
       {/* Dropdown Popover */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl z-50 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
           {/* Header */}
           <div className="p-4 border-b border-slate-800/80 bg-slate-950/50 flex items-center justify-between">
             <div className="flex items-center gap-2">

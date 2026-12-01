@@ -467,10 +467,10 @@ export default function RequestForm({ initialProfile }: RequestFormProps = {}) {
   };
 
   return (
-    <div className="max-w-3xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6">
+    <div className="max-w-3xl mx-auto bg-white dark:bg-slate-900 border-0 shadow-md shadow-slate-200/50 dark:shadow-2xl rounded-3xl p-4 sm:p-6">
       {/* Header: Clean, Corporate & Professional */}
-      <div className="mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h1 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
+      <div className="mb-4 border-b border-slate-100 dark:border-slate-800/60 pb-3">
+        <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
           Buat Pengajuan Reimbursement
         </h1>
         <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-0.5">

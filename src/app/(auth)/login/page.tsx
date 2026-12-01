@@ -183,7 +183,10 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-center items-center p-4">
+    <div
+      style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
+      className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-900 flex flex-col justify-center items-center p-4 [&_*]:font-[Arial,Helvetica,sans-serif]"
+    >
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="text-center mb-8">
@@ -199,23 +202,23 @@ function LoginContent() {
               className="logo-light h-14 sm:h-16 w-auto object-contain"
             />
           </div>
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
-            Portal Operasional & Reimbursement
+          <h1 className="text-2xl font-black text-orange-500 dark:text-orange-400 tracking-tight">
+            Sistem Reimbursement Enterprise
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">
             {isForgotPassword
-              ? 'Pemulihan akun dan atur ulang kata sandi'
+              ? 'Pemulihan Akun & Reset Kata Sandi'
               : isRegister
               ? 'Daftar akun baru untuk akses sistem'
-              : 'Masuk untuk mengelola pengajuan dan pencairan'}
+              : 'Masuk ke portal operasional & reimbursement'}
           </p>
         </div>
 
         {/* Auth Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm dark:shadow-none">
+        <div className="bg-white dark:bg-slate-900/90 border-0 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
           {/* Tabs (Hanya ditampilkan saat bukan mode lupa password) */}
           {!isForgotPassword && (
-            <div className="flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl mb-6 border border-slate-200 dark:border-slate-800">
+            <div className="flex bg-slate-100 dark:bg-slate-950/60 p-1.5 rounded-2xl mb-6 border border-slate-200/70 dark:border-slate-800/80">
               <button
                 type="button"
                 onClick={() => {
@@ -225,10 +228,10 @@ function LoginContent() {
                   setSuccess(null);
                   setPasswordInput('');
                 }}
-                className={`flex-1 h-9 text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer ${
+                className={`flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer hover:-translate-y-0.5 active:scale-95 ${
                   !isRegister
-                    ? 'bg-orange-600 text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md shadow-orange-500/20'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
                 }`}
               >
                 Masuk
@@ -242,13 +245,13 @@ function LoginContent() {
                   setSuccess(null);
                   setPasswordInput('');
                 }}
-                className={`flex-1 h-9 text-xs font-medium rounded-lg transition-colors duration-150 cursor-pointer ${
+                className={`flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer hover:-translate-y-0.5 active:scale-95 ${
                   isRegister
-                    ? 'bg-orange-600 text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md shadow-orange-500/20'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
                 }`}
               >
-                Daftar baru
+                Daftar Baru
               </button>
             </div>
           )}
@@ -318,7 +321,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="w-full mt-4 h-11 px-4 bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full mt-4 py-3 px-4 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold rounded-xl shadow-lg shadow-orange-950/40 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer hover:-translate-y-0.5 active:scale-95 hover:shadow-orange-500/25"
                 >
                   {isPending ? (
                     <>
@@ -447,7 +450,7 @@ function LoginContent() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors duration-150 cursor-pointer"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition cursor-pointer hover:scale-110 active:scale-95"
                     title={showPassword ? 'Sembunyikan Kata Sandi' : 'Tampilkan Kata Sandi'}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -508,9 +511,9 @@ function LoginContent() {
                         setError(null);
                         setSuccess(null);
                       }}
-                      className="text-xs font-medium text-orange-600 hover:text-orange-500 dark:text-orange-400 dark:hover:text-orange-300 transition-colors duration-150 cursor-pointer hover:underline"
+                      className="text-xs font-semibold text-orange-600 hover:text-orange-500 dark:text-orange-400 dark:hover:text-orange-300 transition cursor-pointer hover:underline hover:-translate-y-0.5 active:scale-95"
                     >
-                      Lupa password?
+                      Lupa Password?
                     </button>
                   </div>
                 )}
@@ -519,7 +522,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={isPending}
-                className="w-full mt-4 h-11 px-4 bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full mt-4 py-3 px-4 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold rounded-xl shadow-lg shadow-orange-950/40 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer hover:-translate-y-0.5 active:scale-95 hover:shadow-xl hover:shadow-orange-500/25"
               >
                 {isPending ? (
                   <>

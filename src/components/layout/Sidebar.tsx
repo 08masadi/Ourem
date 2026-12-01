@@ -45,19 +45,19 @@ export default function Sidebar({ role }: SidebarProps) {
     role === 'director' ? directorLinks : role === 'finance' ? financeLinks : employeeLinks;
 
   return (
-    <aside className="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 h-screen sticky top-0 p-4 shrink-0 overflow-y-auto z-40">
+    <aside className="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white h-screen sticky top-0 p-4 shrink-0 overflow-y-auto z-40">
       <div>
-        {/* Brand Logo - Official Ouffice.co.id Transparent */}
-        <div className="px-2 py-4 mb-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-center">
+        {/* Brand Logo - Official Ouffice.co.id Transparent (2x Size) */}
+        <div className="px-1 py-4 mb-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-center">
           <img
             src="/ouffice-logo-white.png"
             alt="Ouffice.co.id"
-            className="logo-dark h-16 md:h-20 w-auto max-w-full object-contain"
+            className="logo-dark h-16 md:h-20 w-auto max-w-full object-contain transition-transform hover:scale-105"
           />
           <img
             src="/ouffice-logo.png"
             alt="Ouffice.co.id"
-            className="logo-light h-16 md:h-20 w-auto max-w-full object-contain"
+            className="logo-light h-16 md:h-20 w-auto max-w-full object-contain transition-transform hover:scale-105"
           />
         </div>
 
@@ -71,18 +71,13 @@ export default function Sidebar({ role }: SidebarProps) {
                 key={link.href}
                 href={link.href}
                 prefetch={false}
-                className={`flex items-center gap-2.5 h-9 px-3 rounded-lg text-[13px] font-medium transition-colors duration-150 ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition ${
                   isActive
-                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200/80 dark:border-slate-700/60'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/40 border border-transparent'
+                    ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-md shadow-orange-950/50'
+                    : 'text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
                 }`}
               >
-                <Icon
-                  strokeWidth={1.5}
-                  className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-orange-600 dark:text-orange-400' : 'text-slate-500 dark:text-slate-400'
-                  }`}
-                />
+                <Icon className="w-4 h-4 shrink-0" />
                 <span>{link.label}</span>
               </Link>
             );

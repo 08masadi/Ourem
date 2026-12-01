@@ -35,7 +35,7 @@ export default function BottomNav({ role }: BottomNavProps) {
     role === 'director' ? directorLinks : role === 'finance' ? financeLinks : employeeLinks;
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 z-40 px-4 py-2">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-40 px-4 py-2 shadow-lg">
       <div className="flex justify-around items-center max-w-md mx-auto">
         {links.map((link) => {
           const Icon = link.icon;
@@ -46,14 +46,22 @@ export default function BottomNav({ role }: BottomNavProps) {
               key={link.href}
               href={link.href}
               prefetch={false}
-              className={`relative flex flex-col items-center justify-center gap-1 py-1.5 px-3 rounded-lg select-none transition-colors duration-150 cursor-pointer ${
-                isActive
-                  ? 'text-orange-600 dark:text-orange-400 bg-orange-500/10 font-medium'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              className={`relative flex flex-col items-center justify-center gap-1 py-1.5 px-3.5 rounded-2xl select-none transition-all duration-150 ease-out active:scale-75 active:opacity-70 active:bg-orange-500/10 cursor-pointer ${
+                isActive ? 'text-orange-600 dark:text-orange-400 font-bold' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <Icon strokeWidth={1.5} className="w-4 h-4 relative z-10" />
-              <span className="text-[11px] relative z-10">{link.label}</span>
+              {isActive && (
+                <span className="absolute inset-0 bg-orange-500/15 rounded-2xl border border-orange-500/25 animate-in fade-in zoom-in-95 duration-150 pointer-events-none"></span>
+              )}
+              <Icon
+                className={`w-5 h-5 relative z-10 transition-transform duration-150 ${
+                  isActive ? 'scale-110 drop-shadow-[0_0_8px_rgba(249,115,22,0.4)]' : ''
+                }`}
+              />
+              <span className="text-[10px] relative z-10">{link.label}</span>
+              {isActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-400 mt-0.5 animate-pulse"></span>
+              )}
             </Link>
           );
         })}
