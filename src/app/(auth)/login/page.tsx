@@ -210,29 +210,8 @@ function LoginContent() {
           isRegister ? 'is-register' : ''
         }`}
       >
-        {/* Mobile Orange Curved Header Banner (Only visible on < 768px) */}
-        <div className="md:hidden bg-gradient-to-br from-orange-500 via-orange-500 to-amber-400 px-6 py-8 rounded-b-[42px] text-center text-white preserve-white">
-          <h2 className="text-2xl font-extrabold text-white preserve-white">
-            {isRegister ? 'Selamat Datang Kembali!' : 'Halo, Selamat Datang!'}
-          </h2>
-          <p className="text-xs text-orange-50 mt-1 mb-4 preserve-white">
-            {isRegister ? 'Sudah memiliki akun Ourem?' : 'Belum punya akun untuk mengakses sistem?'}
-          </p>
-          <button
-            type="button"
-            onClick={() => switchMode(!isRegister)}
-            className="px-7 py-2 rounded-full border-2 border-white text-white text-xs font-bold hover:bg-white/15 transition cursor-pointer preserve-white"
-          >
-            {isRegister ? 'Masuk' : 'Daftar Baru'}
-          </button>
-        </div>
-
-        {/* 1. LOGIN & FORGOT PASSWORD FORM PANEL (Right side on desktop when !isRegister) */}
-        <div
-          className={`auth-form-box is-login-form px-6 py-6 sm:px-10 ${
-            isRegister ? 'is-hidden-mobile' : ''
-          }`}
-        >
+        {/* 1. LOGIN & FORGOT PASSWORD FORM PANEL */}
+        <div className="auth-form-box is-login-form px-6 py-4 sm:px-10">
           <div className="w-full max-w-sm mx-auto">
             {/* Brand Logo */}
             <div className="flex items-center justify-center mb-2">
@@ -411,12 +390,8 @@ function LoginContent() {
           </div>
         </div>
 
-        {/* 2. REGISTRATION FORM PANEL (Left side on desktop when isRegister) */}
-        <div
-          className={`auth-form-box is-register-form px-6 py-7 sm:px-9 overflow-y-auto ${
-            !isRegister ? 'is-hidden-mobile' : ''
-          }`}
-        >
+        {/* 2. REGISTRATION FORM PANEL */}
+        <div className="auth-form-box is-register-form px-6 py-5 sm:px-9 overflow-y-auto">
           <div className="w-full max-w-sm mx-auto">
             <div className="text-center mb-4">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -548,16 +523,16 @@ function LoginContent() {
 
         {/* Left Overlay Panel (Visible when !isRegister) */}
         <div className="auth-toggle-panel toggle-left preserve-white">
-          <h2 className="text-3xl font-extrabold text-white preserve-white leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white preserve-white leading-tight">
             Halo, Selamat Datang!
           </h2>
-          <p className="text-sm text-orange-50 mt-2 mb-6 max-w-[240px] preserve-white">
+          <p className="text-xs sm:text-sm text-orange-50 mt-1.5 sm:mt-2 mb-4 sm:mb-6 max-w-[260px] preserve-white">
             Belum memiliki akun untuk mengajukan reimbursement & lembur?
           </p>
           <button
             type="button"
             onClick={() => switchMode(true)}
-            className="px-10 py-2.5 rounded-full border-2 border-white text-white text-sm font-bold hover:bg-white/15 transition cursor-pointer preserve-white active:scale-95"
+            className="px-8 sm:px-10 py-2 sm:py-2.5 rounded-full border-2 border-white text-white text-xs sm:text-sm font-bold hover:bg-white/15 transition cursor-pointer preserve-white active:scale-95"
           >
             Daftar Baru
           </button>
@@ -565,16 +540,16 @@ function LoginContent() {
 
         {/* Right Overlay Panel (Visible when isRegister) */}
         <div className="auth-toggle-panel toggle-right preserve-white">
-          <h2 className="text-3xl font-extrabold text-white preserve-white leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white preserve-white leading-tight">
             Selamat Datang Kembali!
           </h2>
-          <p className="text-sm text-orange-50 mt-2 mb-6 max-w-[240px] preserve-white">
+          <p className="text-xs sm:text-sm text-orange-50 mt-1.5 sm:mt-2 mb-4 sm:mb-6 max-w-[260px] preserve-white">
             Sudah memiliki akun? Masuk untuk memantau pengajuan Anda.
           </p>
           <button
             type="button"
             onClick={() => switchMode(false)}
-            className="px-10 py-2.5 rounded-full border-2 border-white text-white text-sm font-bold hover:bg-white/15 transition cursor-pointer preserve-white active:scale-95"
+            className="px-8 sm:px-10 py-2 sm:py-2.5 rounded-full border-2 border-white text-white text-xs sm:text-sm font-bold hover:bg-white/15 transition cursor-pointer preserve-white active:scale-95"
           >
             Masuk
           </button>
