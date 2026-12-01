@@ -32,6 +32,7 @@ function LoginContent() {
   const [passwordInput, setPasswordInput] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [isRegisterPasswordFocused, setIsRegisterPasswordFocused] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [resetEmailSent, setResetEmailSent] = useState<string | null>(null);
@@ -469,10 +470,13 @@ function LoginContent() {
                   placeholder="Kata Sandi (Min. 8 karakter)"
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
+                  onFocus={() => setIsRegisterPasswordFocused(true)}
+                  onBlur={() => setIsRegisterPasswordFocused(false)}
                   className="w-full pl-4 pr-11 py-2.5 bg-slate-100 dark:bg-zinc-900 border border-transparent focus:border-orange-500 rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-zinc-500 focus:outline-none transition"
                 />
                 <button
                   type="button"
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-zinc-400 hover:text-orange-500 transition cursor-pointer"
                   title={showPassword ? 'Sembunyikan Kata Sandi' : 'Tampilkan Kata Sandi'}
@@ -481,8 +485,10 @@ function LoginContent() {
                 </button>
               </div>
 
-              {/* Level Kekuatan Sandi & Rekomendasi Kombinasi */}
-              <PasswordStrengthIndicator password={passwordInput} compact />
+              {/* Level Kekuatan Sandi & Rekomendasi Kombinasi (Muncul hanya saat kolom difokuskan) */}
+              {isRegisterPasswordFocused && (
+                <PasswordStrengthIndicator password={passwordInput} compact />
+              )}
 
               <button
                 type="submit"

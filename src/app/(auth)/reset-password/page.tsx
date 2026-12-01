@@ -24,6 +24,7 @@ function ResetPasswordContent() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [hasValidSession, setHasValidSession] = useState(false);
@@ -295,10 +296,13 @@ function ResetPasswordContent() {
                         placeholder="Masukkan kata sandi baru"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        onFocus={() => setIsPasswordFocused(true)}
+                        onBlur={() => setIsPasswordFocused(false)}
                         className="w-full pl-10 pr-10 py-3 bg-slate-100 dark:bg-zinc-900 border border-transparent focus:border-orange-500 rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-zinc-500 focus:outline-none transition"
                       />
                       <button
                         type="button"
+                        onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setShowPassword(!showPassword)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-zinc-400 hover:text-orange-500 p-1 cursor-pointer"
                         tabIndex={-1}
@@ -307,10 +311,12 @@ function ResetPasswordContent() {
                       </button>
                     </div>
 
-                    {/* Level Kekuatan Sandi & Rekomendasi Kombinasi */}
-                    <div className="mt-2.5">
-                      <PasswordStrengthIndicator password={password} />
-                    </div>
+                    {/* Level Kekuatan Sandi & Rekomendasi Kombinasi (Muncul hanya saat kolom difokuskan) */}
+                    {isPasswordFocused && (
+                      <div className="mt-2.5">
+                        <PasswordStrengthIndicator password={password} />
+                      </div>
+                    )}
                   </div>
 
                   {/* Konfirmasi Kata Sandi Baru */}
