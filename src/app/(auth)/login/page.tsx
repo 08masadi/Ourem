@@ -234,17 +234,17 @@ function LoginContent() {
           }`}
         >
           <div className="w-full max-w-sm mx-auto">
-            {/* Brand Logo (3x ukuran sebelumnya) */}
-            <div className="flex items-center justify-center mb-1">
+            {/* Brand Logo */}
+            <div className="flex items-center justify-center mb-2">
               <img
                 src="/ouffice-logo-white.png"
                 alt="Ouffice.co.id"
-                className="logo-dark h-28 sm:h-32 w-auto max-w-full object-contain"
+                className="logo-dark h-20 sm:h-24 w-auto max-w-full object-contain"
               />
               <img
                 src="/ouffice-logo.png"
                 alt="Ouffice.co.id"
-                className="logo-light h-28 sm:h-32 w-auto max-w-full object-contain"
+                className="logo-light h-20 sm:h-24 w-auto max-w-full object-contain"
               />
             </div>
 
