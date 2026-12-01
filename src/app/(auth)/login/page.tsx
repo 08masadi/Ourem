@@ -211,18 +211,11 @@ function LoginContent() {
         }`}
       >
         {/* Mobile Orange Curved Header Banner (Only visible on < 768px) */}
-        <div className="md:hidden bg-gradient-to-br from-orange-700 via-orange-600 to-amber-500 px-6 py-8 rounded-b-[42px] text-center text-white preserve-white">
-          <div className="flex items-center justify-center mb-3">
-            <img
-              src="/ouffice-logo-white.png"
-              alt="Ouffice.co.id"
-              className="h-11 w-auto object-contain brightness-0 invert"
-            />
-          </div>
+        <div className="md:hidden bg-gradient-to-br from-orange-500 via-orange-500 to-amber-400 px-6 py-8 rounded-b-[42px] text-center text-white preserve-white">
           <h2 className="text-2xl font-extrabold text-white preserve-white">
             {isRegister ? 'Selamat Datang Kembali!' : 'Halo, Selamat Datang!'}
           </h2>
-          <p className="text-xs text-orange-100 mt-1 mb-4 preserve-white">
+          <p className="text-xs text-orange-50 mt-1 mb-4 preserve-white">
             {isRegister ? 'Sudah memiliki akun Ourem?' : 'Belum punya akun untuk mengakses sistem?'}
           </p>
           <button
@@ -236,22 +229,22 @@ function LoginContent() {
 
         {/* 1. LOGIN & FORGOT PASSWORD FORM PANEL (Right side on desktop when !isRegister) */}
         <div
-          className={`auth-form-box is-login-form px-6 py-8 sm:px-10 ${
+          className={`auth-form-box is-login-form px-6 py-6 sm:px-10 ${
             isRegister ? 'is-hidden-mobile' : ''
           }`}
         >
           <div className="w-full max-w-sm mx-auto">
-            {/* Brand Logo */}
-            <div className="flex items-center justify-center mb-3">
+            {/* Brand Logo (3x ukuran sebelumnya) */}
+            <div className="flex items-center justify-center mb-1">
               <img
                 src="/ouffice-logo-white.png"
                 alt="Ouffice.co.id"
-                className="logo-dark h-11 w-auto object-contain"
+                className="logo-dark h-28 sm:h-32 w-auto max-w-full object-contain"
               />
               <img
                 src="/ouffice-logo.png"
                 alt="Ouffice.co.id"
-                className="logo-light h-11 w-auto object-contain"
+                className="logo-light h-28 sm:h-32 w-auto max-w-full object-contain"
               />
             </div>
 
@@ -288,7 +281,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={isPending}
-                    className="w-full py-3 px-4 bg-gradient-to-r from-orange-700 via-orange-600 to-amber-500 hover:from-orange-600 hover:to-amber-400 text-white font-bold rounded-full shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-[0.98]"
+                    className="w-full py-3 px-4 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-400 hover:from-orange-500 hover:to-amber-300 text-white font-bold rounded-full shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-[0.98]"
                   >
                     {isPending ? (
                       <>
@@ -401,7 +394,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={isPending}
-                    className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-orange-700 via-orange-600 to-amber-500 hover:from-orange-600 hover:to-amber-400 text-white font-bold rounded-full shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-[0.98]"
+                    className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-400 hover:from-orange-500 hover:to-amber-300 text-white font-bold rounded-full shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-[0.98]"
                   >
                     {isPending ? (
                       <>
@@ -535,7 +528,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={isPending}
-                className="w-full py-3 px-4 bg-gradient-to-r from-orange-700 via-orange-600 to-amber-500 hover:from-orange-600 hover:to-amber-400 text-white font-bold rounded-full shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-[0.98]"
+                className="w-full py-3 px-4 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-400 hover:from-orange-500 hover:to-amber-300 text-white font-bold rounded-full shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-[0.98]"
               >
                 {isPending ? (
                   <>
@@ -555,15 +548,10 @@ function LoginContent() {
 
         {/* Left Overlay Panel (Visible when !isRegister) */}
         <div className="auth-toggle-panel toggle-left preserve-white">
-          <img
-            src="/ouffice-logo-white.png"
-            alt="Ouffice.co.id"
-            className="h-12 w-auto object-contain mb-5 brightness-0 invert"
-          />
           <h2 className="text-3xl font-extrabold text-white preserve-white leading-tight">
             Halo, Selamat Datang!
           </h2>
-          <p className="text-sm text-orange-100 mt-2 mb-6 max-w-[240px] preserve-white">
+          <p className="text-sm text-orange-50 mt-2 mb-6 max-w-[240px] preserve-white">
             Belum memiliki akun untuk mengajukan reimbursement & lembur?
           </p>
           <button
@@ -577,15 +565,10 @@ function LoginContent() {
 
         {/* Right Overlay Panel (Visible when isRegister) */}
         <div className="auth-toggle-panel toggle-right preserve-white">
-          <img
-            src="/ouffice-logo-white.png"
-            alt="Ouffice.co.id"
-            className="h-12 w-auto object-contain mb-5 brightness-0 invert"
-          />
           <h2 className="text-3xl font-extrabold text-white preserve-white leading-tight">
             Selamat Datang Kembali!
           </h2>
-          <p className="text-sm text-orange-100 mt-2 mb-6 max-w-[240px] preserve-white">
+          <p className="text-sm text-orange-50 mt-2 mb-6 max-w-[240px] preserve-white">
             Sudah memiliki akun? Masuk untuk memantau pengajuan Anda.
           </p>
           <button
