@@ -6,6 +6,7 @@ import { signIn, signUp, requestPasswordReset } from '@/actions/auth';
 import { authClient } from '@/lib/auth-client';
 import { UserRole, DEPARTMENT_OPTIONS } from '@/types/database';
 import NeonVortexLoader from '@/components/ui/NeonVortexLoader';
+import PasswordStrengthIndicator from '@/components/auth/PasswordStrengthIndicator';
 import {
   Lock,
   Mail,
@@ -480,25 +481,8 @@ function LoginContent() {
                 </button>
               </div>
 
-              {/* Password Strength Checklist */}
-              <div className="p-2.5 rounded-xl bg-slate-100/80 dark:bg-zinc-900/80 text-[10px] grid grid-cols-2 gap-1">
-                <div className={`flex items-center gap-1 ${passMinLength ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-500 dark:text-zinc-500'}`}>
-                  <span>{passMinLength ? '✓' : '•'}</span>
-                  <span>Min. 8 karakter</span>
-                </div>
-                <div className={`flex items-center gap-1 ${passHasUpper && passHasLower ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-500 dark:text-zinc-500'}`}>
-                  <span>{passHasUpper && passHasLower ? '✓' : '•'}</span>
-                  <span>Huruf besar & kecil</span>
-                </div>
-                <div className={`flex items-center gap-1 ${passHasNumber ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-500 dark:text-zinc-500'}`}>
-                  <span>{passHasNumber ? '✓' : '•'}</span>
-                  <span>Angka (0-9)</span>
-                </div>
-                <div className={`flex items-center gap-1 ${passHasSymbol ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-500 dark:text-zinc-500'}`}>
-                  <span>{passHasSymbol ? '✓' : '•'}</span>
-                  <span>Simbol (!@#$...)</span>
-                </div>
-              </div>
+              {/* Level Kekuatan Sandi & Rekomendasi Kombinasi */}
+              <PasswordStrengthIndicator password={passwordInput} compact />
 
               <button
                 type="submit"

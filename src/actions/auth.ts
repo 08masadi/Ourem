@@ -1020,8 +1020,8 @@ export async function updatePassword(prevState: any, formData: FormData) {
     return { error: 'Semua kolom kata sandi wajib diisi.' };
   }
 
-  if (password.length < 6) {
-    return { error: 'Kata sandi minimal 6 karakter.' };
+  if (password.length < 8) {
+    return { error: 'Kata sandi minimal 8 karakter.' };
   }
 
   if (password !== confirmPassword) {
