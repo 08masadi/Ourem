@@ -39,7 +39,7 @@ export default function BannerAvatar({
         className="shrink-0 rounded-full cursor-pointer focus:outline-none transition-transform duration-150 hover:scale-105 active:scale-95 select-none"
         title="Klik untuk melihat foto profil besar"
       >
-        <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full border-[3px] border-white/95 shadow-2xl overflow-hidden bg-white/20 flex items-center justify-center shrink-0 ring-4 ring-white/30">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full border-[3px] border-white/95 preserve-border shadow-xl overflow-hidden bg-white/20 flex items-center justify-center shrink-0">
           {avatarUrl ? (
             <img
               src={avatarUrl}
@@ -83,7 +83,7 @@ export default function BannerAvatar({
               Foto Profil Akun
             </h3>
 
-            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-orange-500 shadow-2xl shadow-orange-950/60 overflow-hidden bg-slate-950 flex items-center justify-center mb-4">
+            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-orange-500 preserve-border overflow-hidden bg-slate-950 flex items-center justify-center mb-4">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}

@@ -393,7 +393,7 @@ export default function ProfilePage() {
           <div className="relative group shrink-0">
             <div
               onClick={() => setShowLargeAvatar(true)}
-              className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-orange-500 hover:border-orange-400 shadow-xl shadow-orange-500/30 ring-2 ring-orange-500/20 overflow-hidden relative cursor-pointer bg-slate-950 transition-all flex items-center justify-center group-hover:scale-105 active:scale-95"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-orange-500 hover:border-orange-400 preserve-border overflow-hidden relative cursor-pointer bg-slate-950 transition-all flex items-center justify-center group-hover:scale-105 active:scale-95"
               title="Klik untuk perbesar foto profil"
             >
               {previewAvatar ? (
@@ -709,7 +709,7 @@ export default function ProfilePage() {
               Foto Profil Akun
             </h3>
 
-            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-orange-500 shadow-2xl shadow-orange-950/60 overflow-hidden bg-slate-950 flex items-center justify-center mb-4">
+            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-orange-500 preserve-border overflow-hidden bg-slate-950 flex items-center justify-center mb-4">
               {previewAvatar ? (
                 <img
                   src={previewAvatar}

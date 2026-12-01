@@ -127,8 +127,8 @@ html.light {
     border-color: transparent !important;
   }
 
-  /* Mode Gelap: Hilangkan garis border pada kartu, menu, tombol, badge (kecuali dokumen cetak & kontrol checkbox/radio) */
-  :root:not(.light) *:not(.printable-sheet):not(.printable-sheet *):not(.printable-word-doc):not(.printable-word-doc *):not(input[type="checkbox"]):not(input[type="radio"]):not(.preserve-white) {
+  /* Mode Gelap: Hilangkan garis border pada kartu, menu, tombol, badge (kecuali dokumen cetak, kontrol checkbox/radio, dan .preserve-border) */
+  :root:not(.light) *:not(.printable-sheet):not(.printable-sheet *):not(.printable-word-doc):not(.printable-word-doc *):not(input[type="checkbox"]):not(input[type="radio"]):not(.preserve-white):not(.preserve-border) {
     border-color: transparent !important;
   }
 
@@ -162,7 +162,7 @@ html.dark {
   color-scheme: dark;
 }
 
-html.dark *:not(.printable-sheet):not(.printable-sheet *):not(.printable-word-doc):not(.printable-word-doc *):not(input[type="checkbox"]):not(input[type="radio"]):not(.preserve-white) {
+html.dark *:not(.printable-sheet):not(.printable-sheet *):not(.printable-word-doc):not(.printable-word-doc *):not(input[type="checkbox"]):not(input[type="radio"]):not(.preserve-white):not(.preserve-border) {
   border-color: transparent !important;
 }
 
