@@ -1099,6 +1099,132 @@ html.dark .customer-dark-box .customer-entry-index,
   -webkit-text-fill-color: #fb923c !important;
 }
 
+/* ========================================================
+   SLIDING CURVED AUTH UI (Orange Theme, Light & Black Dark Mode)
+   ======================================================== */
+.auth-sliding-container {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.auth-toggle-curtain {
+  display: none;
+}
+
+.auth-toggle-panel {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .auth-sliding-container {
+    min-height: 600px;
+  }
+
+  .auth-form-box {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 10;
+    transition: right 0.6s ease-in-out 0.75s, opacity 0.4s ease-in-out 0.75s, visibility 0s 0.75s;
+  }
+
+  .auth-sliding-container.is-register .auth-form-box {
+    right: 50%;
+  }
+
+  .auth-form-box.is-register-form {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .auth-sliding-container.is-register .auth-form-box.is-register-form {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .auth-sliding-container.is-register .auth-form-box.is-login-form {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .auth-toggle-curtain {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .auth-toggle-curtain::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -250%;
+    width: 300%;
+    height: 100%;
+    background: linear-gradient(135deg, #9a3412 0%, #ea580c 48%, #f59e0b 100%);
+    border-radius: 150px;
+    z-index: 20;
+    transition: left 1.3s ease-in-out;
+  }
+
+  .auth-sliding-container.is-register .auth-toggle-curtain::before {
+    left: 50%;
+  }
+
+  .auth-toggle-panel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem;
+    pointer-events: auto;
+    transition: left 0.6s ease-in-out, right 0.6s ease-in-out;
+  }
+
+  .auth-toggle-panel.toggle-left {
+    left: 0;
+    transition-delay: 0.75s;
+  }
+
+  .auth-sliding-container.is-register .auth-toggle-panel.toggle-left {
+    left: -50%;
+    transition-delay: 0.25s;
+  }
+
+  .auth-toggle-panel.toggle-right {
+    right: -50%;
+    transition-delay: 0.25s;
+  }
+
+  .auth-sliding-container.is-register .auth-toggle-panel.toggle-right {
+    right: 0;
+    transition-delay: 0.75s;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-form-box.is-hidden-mobile {
+    display: none;
+  }
+}
+
 
 
 
