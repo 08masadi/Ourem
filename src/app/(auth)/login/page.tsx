@@ -230,7 +230,7 @@ function LoginContent() {
             {isForgotPassword ? (
               <div>
                 <div className="text-center mb-5">
-                  <div className="w-11 h-11 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-500 mx-auto mb-2.5">
+                  <div className="w-11 h-11 rounded-2xl bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/30 bg-clip-padding flex items-center justify-center text-orange-500 mx-auto mb-2.5">
                     <KeyRound className="w-5 h-5" />
                   </div>
                   <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
