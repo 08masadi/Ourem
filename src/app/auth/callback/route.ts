@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { createServerClient } from '@supabase/ssr';
+import { cookies } from 'next/headers';
 import type { EmailOtpType } from '@supabase/supabase-js';
+
+function cleanUrl(url?: string): string {
+  if (!url) return '';
+  return url.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+}
 
 function sanitizeRedirectPath(path: string | null): string | null {
   if (!path) return null;
@@ -21,7 +27,32 @@ export async function GET(request: Request) {
   const nextParam = requestUrl.searchParams.get('next');
   const errorDesc = requestUrl.searchParams.get('error_description');
 
-  const supabase = await createClient();
+  const supabaseUrl = cleanUrl(process.env.NEXT_PUBLIC_SUPABASE_URL) || 'https://placeholder.supabase.co';
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-key';
+
+  const cookieStore = await cookies();
+  const cookiesToApply: Array<{ name: string; value: string; options?: any }> = [];
+
+  const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+    cookies: {
+      getAll() {
+        return cookieStore.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach((c) => cookiesToApply.push(c));
+      },
+    },
+  });
+
+  const redirectWithCookies = (targetPath: string) => {
+    const response = NextResponse.redirect(new URL(targetPath, requestUrl.origin));
+    cookiesToApply.forEach(({ name, value, options }) => {
+      response.cookies.set(name, value, options);
+    });
+    return response;
+  };
+
+  let lastError: string | null = null;
 
   // 1. Jika Supabase mengirim token_hash + type (mis. template email custom / OTP recovery)
   if (tokenHash && type) {
@@ -39,8 +70,9 @@ export async function GET(request: Request) {
           targetPath = role === 'director' ? '/director' : role === 'finance' ? '/finance' : '/employee';
         }
       }
-      return NextResponse.redirect(new URL(targetPath, requestUrl.origin));
+      return redirectWithCookies(targetPath);
     }
+    lastError = error.message;
   }
 
   // 2. Jika Supabase mengirim PKCE ?code=...
@@ -53,15 +85,17 @@ export async function GET(request: Request) {
         const role = user?.user_metadata?.role || 'employee';
         targetPath = role === 'director' ? '/director' : role === 'finance' ? '/finance' : '/employee';
       }
-
-      const redirectUrl = new URL(targetPath, requestUrl.origin);
-      return NextResponse.redirect(redirectUrl);
+      return redirectWithCookies(targetPath);
     }
+    lastError = error.message;
   }
 
-  // Redirect to login with error parameter if code/token is invalid or expired
+  // Redirect to login with detailed error parameter if code/token is invalid or expired
   const message =
-    errorDesc || 'Tautan konfirmasi atau reset tidak valid atau telah kedaluwarsa';
+    errorDesc ||
+    (lastError
+      ? `Tautan konfirmasi atau reset tidak valid atau telah kedaluwarsa (${lastError})`
+      : 'Tautan konfirmasi atau reset tidak valid atau telah kedaluwarsa');
   return NextResponse.redirect(
     new URL(`/login?error=${encodeURIComponent(message)}`, requestUrl.origin)
   );
