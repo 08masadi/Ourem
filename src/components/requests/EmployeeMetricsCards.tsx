@@ -400,14 +400,14 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
                 <span id="rekapan-modal-title" className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
                   <span>Daftar Rekapan Klaim:</span>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border bg-clip-padding ${
                       selectedCategory === 'petty_cash'
-                        ? 'text-orange-600 dark:text-orange-400 bg-orange-500/10 border border-orange-500/30'
+                        ? 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-500/10 border-orange-200 dark:border-orange-500/30'
                         : selectedCategory === 'voucher'
-                        ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30'
+                        ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30'
                         : selectedCategory === 'lembur'
-                        ? 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border border-purple-500/30'
-                        : 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30'
+                        ? 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-500/30'
+                        : 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30'
                     }`}
                   >
                     {selectedCategory === 'petty_cash'
