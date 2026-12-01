@@ -2,6 +2,7 @@
 
 import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
+import { createClient as createSupabaseJsClient } from '@supabase/supabase-js';
 import { UserRole, UserProfile } from '@/types/database';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -956,13 +957,24 @@ export async function requestPasswordReset(prevState: any, formData: FormData) {
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!supabaseUrl || supabaseUrl.includes('your-project') || !supabaseUrl.startsWith('https://')) {
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || supabaseUrl.includes('your-project') || !supabaseUrl.startsWith('https://') || !supabaseAnonKey) {
     return {
       error: 'Supabase belum dihubungkan. Silakan isi URL & Key asli di file .env.local.',
     };
   }
 
-  const supabase = await createClient();
+  // Gunakan client implicit flow tanpa PKCE code_verifier cookie agar link reset di email
+  // tetap valid meskipun dibuka di browser berbeda, aplikasi email mobile, atau perangkat lain.
+  const cleanSupabaseUrl = supabaseUrl.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  const supabase = createSupabaseJsClient(cleanSupabaseUrl, supabaseAnonKey, {
+    auth: {
+      flowType: 'implicit',
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
 
   // Security Fix (VULN-NEW-03): Cegah Password Reset Poisoning via origin parameter
   let safeOrigin = process.env.NEXT_PUBLIC_APP_URL || '';
@@ -983,7 +995,7 @@ export async function requestPasswordReset(prevState: any, formData: FormData) {
   }
 
   const redirectTarget = safeOrigin
-    ? `${safeOrigin}/auth/callback?next=/reset-password`
+    ? `${safeOrigin}/reset-password`
     : undefined;
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {

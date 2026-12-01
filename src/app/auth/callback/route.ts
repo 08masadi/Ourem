@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import type { EmailOtpType } from '@supabase/supabase-js';
 
 function sanitizeRedirectPath(path: string | null): string | null {
   if (!path) return null;
@@ -15,28 +16,53 @@ function sanitizeRedirectPath(path: string | null): string | null {
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get('code');
+  const tokenHash = requestUrl.searchParams.get('token_hash');
+  const type = requestUrl.searchParams.get('type') as EmailOtpType | null;
   const nextParam = requestUrl.searchParams.get('next');
+  const errorDesc = requestUrl.searchParams.get('error_description');
 
+  const supabase = await createClient();
+
+  // 1. Jika Supabase mengirim token_hash + type (mis. template email custom / OTP recovery)
+  if (tokenHash && type) {
+    const { data, error } = await supabase.auth.verifyOtp({
+      type,
+      token_hash: tokenHash,
+    });
+    if (!error) {
+      let targetPath = sanitizeRedirectPath(nextParam);
+      if (!targetPath) {
+        if (type === 'recovery') {
+          targetPath = '/reset-password';
+        } else {
+          const role = data?.user?.user_metadata?.role || 'employee';
+          targetPath = role === 'director' ? '/director' : role === 'finance' ? '/finance' : '/employee';
+        }
+      }
+      return NextResponse.redirect(new URL(targetPath, requestUrl.origin));
+    }
+  }
+
+  // 2. Jika Supabase mengirim PKCE ?code=...
   if (code) {
-    const supabase = await createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       let targetPath = sanitizeRedirectPath(nextParam);
       if (!targetPath) {
-        // Cek role user untuk menentukan dashboard tujuan secara aman
         const user = data?.user;
         const role = user?.user_metadata?.role || 'employee';
         targetPath = role === 'director' ? '/director' : role === 'finance' ? '/finance' : '/employee';
       }
 
-      // Gunakan origin request yang valid untuk mencegah Host Header Poisoning
       const redirectUrl = new URL(targetPath, requestUrl.origin);
       return NextResponse.redirect(redirectUrl);
     }
   }
 
-  // Redirect to login with error parameter if code is invalid or expired
+  // Redirect to login with error parameter if code/token is invalid or expired
+  const message =
+    errorDesc || 'Tautan konfirmasi atau reset tidak valid atau telah kedaluwarsa';
   return NextResponse.redirect(
-    new URL('/login?error=Tautan+konfirmasi+atau+reset+tidak+valid+atau+telah+kedaluwarsa', requestUrl.origin)
+    new URL(`/login?error=${encodeURIComponent(message)}`, requestUrl.origin)
   );
 }

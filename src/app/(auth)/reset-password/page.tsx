@@ -35,48 +35,104 @@ function ResetPasswordContent() {
     const supabase = createClient();
 
     const verifyRecoverySession = async () => {
-      // 1. Cek sesi aktif yang sudah ditukar melalui /auth/callback
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
+      try {
+        if (typeof window !== 'undefined') {
+          const searchParams = new URLSearchParams(window.location.search);
+          const hashStr = window.location.hash.startsWith('#')
+            ? window.location.hash.substring(1)
+            : window.location.hash;
+          const hashParams = new URLSearchParams(hashStr);
 
-      if (session && isMounted) {
-        setHasValidSession(true);
-        setIsCheckingSession(false);
-        return;
-      }
-
-      // 2. Cek token di URL hash jika flow implicit (#access_token=...)
-      if (typeof window !== 'undefined' && window.location.hash.includes('access_token')) {
-        const { data: authListener } = supabase.auth.onAuthStateChange(
-          (event, newSession) => {
-            if (!isMounted) return;
-            if (event === 'PASSWORD_RECOVERY' || newSession) {
-              setHasValidSession(true);
+          // 0. Tangani error langsung dari URL (query atau hash) jika ada
+          const urlErrorDesc =
+            searchParams.get('error_description') || hashParams.get('error_description');
+          if (urlErrorDesc) {
+            if (isMounted) {
+              setError(urlErrorDesc);
+              setHasValidSession(false);
               setIsCheckingSession(false);
             }
+            return;
           }
-        );
 
-        return () => {
-          authListener.subscription.unsubscribe();
-        };
-      }
+          // 1. Tangani implicit flow (#access_token=...&refresh_token=...)
+          const accessToken = hashParams.get('access_token');
+          const refreshToken = hashParams.get('refresh_token');
+          if (accessToken && refreshToken) {
+            const { data: sessionData, error: setSessionError } =
+              await supabase.auth.setSession({
+                access_token: accessToken,
+                refresh_token: refreshToken,
+              });
+            if (!setSessionError && sessionData?.session && isMounted) {
+              window.history.replaceState(null, '', window.location.pathname);
+              setHasValidSession(true);
+              setIsCheckingSession(false);
+              return;
+            }
+          }
 
-      // 3. Fallback: beri toleransi 1 detik untuk inisialisasi cookie
-      setTimeout(async () => {
-        if (!isMounted) return;
+          // 2. Tangani token_hash + type=recovery (?token_hash=...&type=recovery)
+          const tokenHash = searchParams.get('token_hash');
+          const typeParam = searchParams.get('type');
+          if (tokenHash && typeParam === 'recovery') {
+            const { data: otpData, error: otpError } = await supabase.auth.verifyOtp({
+              token_hash: tokenHash,
+              type: 'recovery',
+            });
+            if (!otpError && otpData?.session && isMounted) {
+              window.history.replaceState(null, '', window.location.pathname);
+              setHasValidSession(true);
+              setIsCheckingSession(false);
+              return;
+            }
+          }
+
+          // 3. Tangani PKCE ?code=...
+          const code = searchParams.get('code');
+          if (code) {
+            const { data: codeData, error: codeError } =
+              await supabase.auth.exchangeCodeForSession(code);
+            if (!codeError && codeData?.session && isMounted) {
+              window.history.replaceState(null, '', window.location.pathname);
+              setHasValidSession(true);
+              setIsCheckingSession(false);
+              return;
+            }
+          }
+        }
+
+        // 4. Cek sesi aktif yang sudah ditukar melalui /auth/callback
         const {
-          data: { session: retrySession },
+          data: { session },
         } = await supabase.auth.getSession();
 
-        if (retrySession) {
+        if (session && isMounted) {
           setHasValidSession(true);
-        } else {
-          setHasValidSession(false);
+          setIsCheckingSession(false);
+          return;
         }
-        setIsCheckingSession(false);
-      }, 1000);
+
+        // 5. Fallback: beri toleransi 1 detik untuk inisialisasi cookie
+        setTimeout(async () => {
+          if (!isMounted) return;
+          const {
+            data: { session: retrySession },
+          } = await supabase.auth.getSession();
+
+          if (retrySession) {
+            setHasValidSession(true);
+          } else {
+            setHasValidSession(false);
+          }
+          setIsCheckingSession(false);
+        }, 1000);
+      } catch {
+        if (isMounted) {
+          setHasValidSession(false);
+          setIsCheckingSession(false);
+        }
+      }
     };
 
     verifyRecoverySession();
