@@ -457,9 +457,19 @@ html.dark .logo-dark {
   :root:not(.dark) input:not([type="checkbox"]):not([type="radio"]),
   :root:not(.dark) textarea,
   :root:not(.dark) select:not([class*="bg-transparent"]) {
-    background-color: #ffffff !important;
+    background-color: #f1f5f9 !important;
     color: #0f172a !important;
-    border-color: #e2e8f0 !important;
+    border-color: transparent !important;
+  }
+
+  /* Mode Terang: Hilangkan garis border pada kartu, menu, tombol, badge (kecuali dokumen cetak, kontrol checkbox/radio, dan .preserve-border) */
+  :root:not(.dark) *:not(.printable-sheet):not(.printable-sheet *):not(.printable-word-doc):not(.printable-word-doc *):not(input[type="checkbox"]):not(input[type="radio"]):not(.preserve-white):not(.preserve-border) {
+    border-color: transparent !important;
+  }
+
+  :root:not(.dark) .ring-1:not(:focus-visible),
+  :root:not(.dark) .ring-2:not(:focus-visible) {
+    --tw-ring-color: transparent !important;
   }
 
   :root:not(.dark) select[class*="bg-transparent"] {
@@ -646,9 +656,18 @@ html.light .from-emerald-700.to-teal-800 {
 html.light input:not([type="checkbox"]):not([type="radio"]),
 html.light textarea,
 html.light select:not([class*="bg-transparent"]) {
-  background-color: #ffffff !important;
+  background-color: #f1f5f9 !important;
   color: #0f172a !important;
-  border-color: #e2e8f0 !important;
+  border-color: transparent !important;
+}
+
+html.light *:not(.printable-sheet):not(.printable-sheet *):not(.printable-word-doc):not(.printable-word-doc *):not(input[type="checkbox"]):not(input[type="radio"]):not(.preserve-white):not(.preserve-border) {
+  border-color: transparent !important;
+}
+
+html.light .ring-1:not(:focus-visible),
+html.light .ring-2:not(:focus-visible) {
+  --tw-ring-color: transparent !important;
 }
 
 html.light select[class*="bg-transparent"] {
