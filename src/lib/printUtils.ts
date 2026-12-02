@@ -20,12 +20,14 @@ export function printVoucherDocument(element: HTMLElement | null, documentTitle:
 }
 
 /**
- * Print Overtime Form directly to A5 Landscape (strictly 1 sheet of paper).
- * - On Android app: calls Android native PrintManager.
- * - On Desktop/Web: uses an isolated iframe strictly sized to 1 page (210mm x 148mm)
- *   so Chrome / Edge print preview will never generate a second page.
+ * Shared helper to print a single-page A5 Landscape voucher cleanly via an isolated iframe.
+ * Prevents modal layout offsets, right-edge clipping, and extra blank/duplicate pages.
  */
-export function printOvertimeDocument(element: HTMLElement | null, documentTitle: string) {
+function printSinglePageA5Landscape(
+  element: HTMLElement | null,
+  documentTitle: string,
+  options: { iframeId: string; borderColor: string; fallbackTitle: string }
+) {
   if (typeof window === 'undefined' || !element) return;
 
   // 1. Android App: Use native Android PrintManager
@@ -37,13 +39,13 @@ export function printOvertimeDocument(element: HTMLElement | null, documentTitle
 
   // 2. Desktop & Standard Web Browser: Print via dedicated iframe for pure single-page A5 landscape layout
   try {
-    const existingIframe = document.getElementById('ourem-overtime-print-iframe');
+    const existingIframe = document.getElementById(options.iframeId);
     if (existingIframe) {
       existingIframe.remove();
     }
 
     const iframe = document.createElement('iframe');
-    iframe.id = 'ourem-overtime-print-iframe';
+    iframe.id = options.iframeId;
     iframe.style.position = 'fixed';
     iframe.style.left = '-9999px';
     iframe.style.top = '-9999px';
@@ -66,7 +68,7 @@ export function printOvertimeDocument(element: HTMLElement | null, documentTitle
       stylesHtml += node.outerHTML;
     });
 
-    const safeTitle = (documentTitle || 'Form Lembur').replace(/[<>&"']/g, (c) => {
+    const safeTitle = (documentTitle || options.fallbackTitle).replace(/[<>&"']/g, (c) => {
       switch (c) {
         case '<': return '&lt;';
         case '>': return '&gt;';
@@ -111,32 +113,34 @@ export function printOvertimeDocument(element: HTMLElement | null, documentTitle
               break-inside: avoid !important;
               font-family: 'Calibri', 'Segoe UI', Arial, sans-serif !important;
             }
-            .overtime-print-sheet {
+            .a5-print-sheet {
               width: 210mm !important;
               height: 148mm !important;
+              max-width: 210mm !important;
               max-height: 148mm !important;
               margin: 0 !important;
               padding: 4mm 5mm !important;
               box-sizing: border-box !important;
               background: #ffffff !important;
               color: #000000 !important;
-              border: 2px solid #000000 !important;
+              border: 2px solid ${options.borderColor} !important;
               overflow: hidden !important;
               display: flex !important;
               flex-direction: column !important;
               justify-content: space-between !important;
+              position: relative !important;
               page-break-after: avoid !important;
               break-after: avoid !important;
               page-break-inside: avoid !important;
               break-inside: avoid !important;
             }
-            .overtime-print-sheet * {
+            .a5-print-sheet * {
               visibility: visible !important;
             }
           </style>
         </head>
         <body>
-          <div class="overtime-print-sheet">
+          <div class="a5-print-sheet">
             ${element.innerHTML}
           </div>
         </body>
@@ -149,7 +153,7 @@ export function printOvertimeDocument(element: HTMLElement | null, documentTitle
         iframe.contentWindow?.focus();
         iframe.contentWindow?.print();
       } catch (err) {
-        console.error('Overtime iframe print error, falling back to window.print():', err);
+        console.error('A5 iframe print error, falling back to window.print():', err);
         window.print();
       } finally {
         setTimeout(() => {
@@ -192,9 +196,31 @@ export function printOvertimeDocument(element: HTMLElement | null, documentTitle
       }, 1500);
     }
   } catch (err) {
-    console.error('printOvertimeDocument caught error, falling back to window.print():', err);
+    console.error('printSinglePageA5Landscape caught error, falling back to window.print():', err);
     window.print();
   }
+}
+
+/**
+ * Print Overtime Form directly to A5 Landscape (strictly 1 sheet of paper).
+ */
+export function printOvertimeDocument(element: HTMLElement | null, documentTitle: string) {
+  printSinglePageA5Landscape(element, documentTitle, {
+    iframeId: 'ourem-overtime-print-iframe',
+    borderColor: '#000000',
+    fallbackTitle: 'Form Lembur',
+  });
+}
+
+/**
+ * Print Reimbursement Voucher (Petty Cash / Voucher) directly to A5 Landscape (strictly 1 sheet of paper).
+ */
+export function printReimbursementDocument(element: HTMLElement | null, documentTitle: string) {
+  printSinglePageA5Landscape(element, documentTitle, {
+    iframeId: 'ourem-reimbursement-print-iframe',
+    borderColor: '#1E3A8A',
+    fallbackTitle: 'Voucher Reimbursement',
+  });
 }
 
 /**

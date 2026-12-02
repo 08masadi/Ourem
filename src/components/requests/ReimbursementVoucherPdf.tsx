@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import { ReimbursementVoucherPrintData } from '@/types/database';
 import { Download, Printer, X, Loader2 } from 'lucide-react';
 import { normalizeAccount, formatDateSlash } from '@/lib/formatters';
-import { printVoucherDocument, downloadVoucherPdf } from '@/lib/printUtils';
+import { printReimbursementDocument, downloadVoucherPdf } from '@/lib/printUtils';
 
 interface ReimbursementVoucherPdfProps {
   data: ReimbursementVoucherPrintData;
@@ -74,7 +74,7 @@ export default function ReimbursementVoucherPdf({
   const docTitle = `${data.type} - ${data.requestedBy} (${data.date})`;
 
   const handlePrint = () => {
-    printVoucherDocument(printRef.current, docTitle);
+    printReimbursementDocument(printRef.current, docTitle);
   };
 
   const handleDownloadPdf = async () => {
