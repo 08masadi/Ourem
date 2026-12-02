@@ -140,7 +140,7 @@ function printSinglePageA5Landscape(
           </style>
         </head>
         <body>
-          <div class="a5-print-sheet">
+          <div class="a5-print-sheet printable-sheet">
             ${element.innerHTML}
           </div>
         </body>
