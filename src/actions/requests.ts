@@ -1180,15 +1180,21 @@ export async function updateFinancePayment(
     return { error: 'Akses Ditolak: Hanya akun Finance yang berhak melakukan pencairan dana.' };
   }
 
+  const updatePayload: any = {
+    payment_status: paymentStatus,
+    payment_note: paymentNote || null,
+    finance_id: user.id,
+    payment_action_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+
+  if (paymentStatus === 'Paid') {
+    updatePayload.status = 'Disetujui';
+  }
+
   const { error } = await supabase
     .from('reimbursement_requests')
-    .update({
-      payment_status: paymentStatus,
-      payment_note: paymentNote || null,
-      finance_id: user.id,
-      payment_action_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    })
+    .update(updatePayload)
     .eq('id', requestId);
 
   if (error) {

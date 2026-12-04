@@ -1033,7 +1033,7 @@ export default function RequestList({
         setRequests((prev) =>
           prev.map((r) =>
             r.id === reqId
-              ? { ...r, payment_status: 'Paid', payment_note: paymentNote }
+              ? { ...r, payment_status: 'Paid', status: 'Disetujui', payment_note: paymentNote }
               : r
           )
         );
@@ -1355,16 +1355,21 @@ export default function RequestList({
           className="max-h-[380px] sm:max-h-[440px] lg:max-h-[500px] overflow-y-auto space-y-2.5 sm:space-y-3 pr-1.5 sm:pr-2.5 custom-scrollbar overscroll-contain"
         >
           {filteredRequests.map((req) => {
-            const isPendingApproval = req.status === 'Menunggu Approval';
-            const isApproved = req.status === 'Disetujui';
-            const isRejected = req.status === 'Ditolak';
             const isPaid = req.payment_status === 'Paid';
+            const isApproved = req.status === 'Disetujui' || isPaid;
+            const isPendingApproval = req.status === 'Menunggu Approval' && !isPaid;
+            const isRejected = req.status === 'Ditolak' && !isPaid;
             const isSelected = selectedIds.includes(req.id);
             const isOvertimeReq =
               req.reimbursement_type === 'Lembur' ||
               req.account === 'Lembur' ||
               req.title?.startsWith('Form Lembur');
             const reqType = isOvertimeReq ? 'Lembur' : (req.reimbursement_type || 'Petty Cash');
+            const ovData = isOvertimeReq ? extractOvertimeFromDescription(req.description) : null;
+            const resolvedAmount =
+              isOvertimeReq && ovData && typeof ovData.nominal === 'number' && ovData.nominal > 1
+                ? ovData.nominal
+                : Number(req.amount);
             const displayTitle = isOvertimeReq
               ? req.title
               : (req.account || req.category || req.title?.split(' - ')[0] || req.title);
@@ -1497,9 +1502,9 @@ export default function RequestList({
                       <div className="text-right sm:hidden shrink-0 ml-auto flex flex-col items-end">
                         <div className="text-[10px] text-slate-700 dark:text-slate-400 font-bold leading-tight">Nominal Klaim</div>
                         <div className="text-xs sm:text-sm font-black text-orange-600 dark:text-orange-400 font-mono leading-tight">
-                          {reqType === 'Lembur' && Number(req.amount) <= 1
+                          {reqType === 'Lembur' && resolvedAmount <= 1
                             ? 'Dihitung Direktur'
-                            : formatRupiah(req.amount)}
+                            : formatRupiah(resolvedAmount)}
                         </div>
                       </div>
                     </div>
@@ -1523,9 +1528,9 @@ export default function RequestList({
                 <div className="hidden sm:flex sm:flex-col items-end justify-center shrink-0 text-right">
                   <div className="text-xs text-slate-700 dark:text-slate-400 font-bold">Nominal Klaim</div>
                   <div className="text-base sm:text-lg font-black text-orange-600 dark:text-orange-400 font-mono">
-                    {reqType === 'Lembur' && Number(req.amount) <= 1
+                    {reqType === 'Lembur' && resolvedAmount <= 1
                       ? 'Dihitung Direktur'
-                      : formatRupiah(req.amount)}
+                      : formatRupiah(resolvedAmount)}
                   </div>
                 </div>
               </div>
@@ -1684,12 +1689,20 @@ export default function RequestList({
               <div>
                 <span className="text-slate-500 dark:text-slate-400">Nominal:</span>
                 <p className="text-orange-600 dark:text-orange-400 font-bold font-mono text-sm">
-                  {(selectedRequest.reimbursement_type === 'Lembur' ||
-                    selectedRequest.account === 'Lembur' ||
-                    selectedRequest.title?.startsWith('Form Lembur')) &&
-                  Number(selectedRequest.amount) <= 1
-                    ? '(Dihitung oleh Direktur)'
-                    : formatRupiah(selectedRequest.amount)}
+                  {(() => {
+                    const isOv =
+                      selectedRequest.reimbursement_type === 'Lembur' ||
+                      selectedRequest.account === 'Lembur' ||
+                      selectedRequest.title?.startsWith('Form Lembur');
+                    const ovInfo = isOv
+                      ? extractOvertimeFromDescription(selectedRequest.description)
+                      : null;
+                    const amt =
+                      isOv && ovInfo && typeof ovInfo.nominal === 'number' && ovInfo.nominal > 1
+                        ? ovInfo.nominal
+                        : Number(selectedRequest.amount);
+                    return isOv && amt <= 1 ? '(Dihitung oleh Direktur)' : formatRupiah(amt);
+                  })()}
                 </p>
               </div>
 

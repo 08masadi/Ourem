@@ -103,7 +103,7 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
 
   // Pengajuan telah disetujui (siap dicairkan / sudah transfer)
   const approvedRequests = requests.filter(
-    (r) => r.title !== '[DELETED]' && r.status === 'Disetujui'
+    (r) => r.title !== '[DELETED]' && (r.status === 'Disetujui' || r.payment_status === 'Paid')
   );
   const approvedUnpaidRequests = approvedRequests.filter((r) => r.payment_status !== 'Paid');
   const approvedCount = approvedRequests.length;
@@ -145,9 +145,9 @@ export default function EmployeeMetricsCards({ requests }: EmployeeMetricsCardsP
 
     targetRequests.forEach((req) => {
       const isOvertime = isOvertimeReq(req);
-      const isApproved = req.status === 'Disetujui';
       const isPaid = req.payment_status === 'Paid';
-      const isRejected = req.status === 'Ditolak';
+      const isApproved = req.status === 'Disetujui' || isPaid;
+      const isRejected = req.status === 'Ditolak' && !isPaid;
 
       let statusText = 'Menunggu Approval';
       let statusType: RekapanRow['statusType'] = 'pending';
